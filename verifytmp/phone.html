@@ -24,12 +24,20 @@ var srcKey = q.get('src') || 'app';
 var fresh = q.get('fresh') === '1';
 var srcUrl = srcKey === 'personal' ? 'personal-src.txt' : 'app-src.txt';
 if (fresh) { try { localStorage.clear(); sessionStorage.clear(); } catch(e){} }
+if (q.get('seed') === '9') {
+  var d0 = new Date();
+  var iso = d0.getFullYear() + '-' + String(d0.getMonth()+1).padStart(2,'0') + '-' + String(d0.getDate()).padStart(2,'0');
+  try { localStorage.setItem('ten_core_day_' + iso, JSON.stringify({done:[0,1,2,3,4,5,6,7,8], memo:''})); } catch(e){}
+}
 var nav = document.getElementById('nav');
-[['app','app'],['personal','personal']].forEach(function(it){
+[['app','app'],['app','app(9done)'],['personal','personal']].forEach(function(it){
   var a = document.createElement('a');
-  a.href = 'phone.html?src=' + it[0] + '&fresh=1&t=' + Date.now();
-  a.textContent = it[1];
-  if (it[0] === srcKey) a.className = 'on';
+  var label = it[1];
+  var key = it[0];
+  var isSeed = label.indexOf('9done') !== -1;
+  a.href = 'phone.html?src=' + key + '&fresh=1' + (isSeed ? '&seed=9' : '') + '&t=' + Date.now();
+  a.textContent = label;
+  if (key === srcKey && (isSeed === (q.get('seed') === '9'))) a.className = 'on';
   nav.appendChild(a);
 });
 var f = document.getElementById('f');
