@@ -672,16 +672,20 @@
   /* ---------- credit footer ---------- */
   .credit{
     grid-column:1 / -1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
     margin:4px 0 0;
     padding:2px 0 0;
     text-align:center;
     font-family:var(--font-b);
-    font-size:11.5px;
-    font-weight:600;
     line-height:1.5;
     letter-spacing:.01em;
     color:#5C6E55;
   }
+  .credit-main{font-size:11.5px;font-weight:600}
+  .credit-sub{font-size:10.5px;font-weight:500}
 
   /* ---------- wider screens ---------- */
   @media (min-width: 780px){
@@ -815,7 +819,10 @@
     </section>
   </div>
 
-  <footer class="credit">Made by ABO 구교철 · EagleDream Group</footer>
+  <footer class="credit">
+    <span class="credit-main">Made by ABO 구교철 · EagleDream Group</span>
+    <span class="credit-sub">무단 복제 · 수정 · 재배포를 금합니다.</span>
+  </footer>
 
 </div>
 
@@ -3035,7 +3042,7 @@
     var HEAD_H = 292;
     var FOREST_H = 300;
     var GAP = 16;
-    var H = 40 + HEAD_H + GAP + FOREST_H + GAP + totalRowsH + 20 + (mediaBoxH ? mediaBoxH + GAP : 0) + memoBoxH + 72; /* 하단 제작 표기 포함 */
+    var H = 40 + HEAD_H + GAP + FOREST_H + GAP + totalRowsH + 20 + (mediaBoxH ? mediaBoxH + GAP : 0) + memoBoxH + 90; /* 하단 제작 표기 포함 */
 
     var canvas = document.createElement('canvas');
     canvas.width = W;
@@ -3396,9 +3403,11 @@
     ctx.lineTo(W - PAD, footLineY);
     ctx.stroke();
     ctx.fillStyle = '#5C6E55';
-    ctx.font = '600 18px ' + fontB;
     ctx.textAlign = 'center';
-    ctx.fillText('Made by ABO 구교철 · EagleDream Group', W / 2, footLineY + 34);
+    ctx.font = '600 18px ' + fontB;
+    ctx.fillText('Made by ABO 구교철 · EagleDream Group', W / 2, footLineY + 32);
+    ctx.font = '500 14px ' + fontB;
+    ctx.fillText('무단 복제 · 수정 · 재배포를 금합니다.', W / 2, footLineY + 58);
     ctx.textAlign = 'left';
 
     return canvas;
