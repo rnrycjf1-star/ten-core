@@ -400,16 +400,21 @@ window.addEventListener('unhandledrejection', function(e){ var r=e && e.reason; 
     box-shadow:0 10px 20px -14px rgba(31,64,44,.9);
   }
   .toast{
-    margin:0;font-size:12.5px;color:#3E6B33;text-align:center;
-    opacity:0;transform:translateY(-4px);transition:opacity .25s, transform .25s;
-    min-height:0;pointer-events:none;
+    position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9999;
+    max-width:calc(100vw - 32px);width:max-content;
+    margin:0;padding:11px 14px;border-radius:14px;
+    font-size:12.5px;font-weight:600;line-height:1.4;color:#F7FFEE;text-align:center;
+    background:rgba(34,66,47,.95);border:1px solid rgba(247,255,238,.16);
+    box-shadow:0 14px 28px -12px rgba(15,35,22,.7), 0 2px 8px rgba(15,35,22,.25);
+    opacity:0;transform:translate(-50%, 10px);transition:opacity .25s, transform .25s;
+    pointer-events:none;
     display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;
   }
-  .toast.show{opacity:1;transform:translateY(0)}
+  .toast.show{opacity:1;transform:translate(-50%, 0);pointer-events:auto}
   .toast-undo{
     pointer-events:auto;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
     font-family:var(--font-b);font-size:12.5px;font-weight:700;line-height:1;
-    color:#F7FFEE;background:linear-gradient(180deg,#3C6B45,#28503A);border:1px solid #28503A;
+    color:#22422F;background:#F7FFEE;border:1px solid rgba(247,255,238,.8);
     -webkit-tap-highlight-color:transparent;
   }
   .toast-undo:active{transform:scale(.96)}
@@ -750,7 +755,7 @@ window.addEventListener('unhandledrejection', function(e){ var r=e && e.reason; 
 
     <section class="card board" id="boardCard" aria-label="10코어 항목">
       <div class="card-head">
-        <h2>오늘의 10코어</h2>
+        <h2 id="boardTitle">오늘의 10코어</h2>
         <span class="hint" id="boardHint">누를 때마다 나무가 자라요</span>
       </div>
       <div class="grid" id="board"></div>
@@ -1870,6 +1875,8 @@ window.addEventListener('unhandledrejection', function(e){ var r=e && e.reason; 
   function renderHead(){
     var d = parseISO(sel);
     $('dayTitle').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일';
+    var boardTitle = $('boardTitle');
+    if (boardTitle) boardTitle.textContent = (sel === todayISO()) ? '오늘의 10코어' : ((d.getMonth() + 1) + '월 ' + d.getDate() + '일의 10코어');
 
     var t = todayISO();
     var diff = Math.round((parseISO(t) - parseISO(sel)) / 86400000);
