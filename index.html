@@ -1318,6 +1318,33 @@
     if (full && !wasFull) fullChime();
     return true;
   }
+  /* 메모에 있던 내용을 지워 공백이 되면, 완료 체크되어 있던 항목을 자동으로 해제.
+     autoCheckFromNote와 같이 입력칸 DOM은 다시 그리지 않고 카드 표시 · 상단 카운트 · 나무 · 달력만 갱신해 포커스와 커서를 지킨다. */
+  function autoUncheckFromNote(i){
+    if (cur.done.indexOf(i) === -1) return false;
+    var inp = noteInputs[i];
+    if (!inp) return false;
+    var val = inp.value || '';
+    if (val.trim()) return false;
+    if (!cur.notes) cur.notes = {};
+    if (val) cur.notes[i] = val; else delete cur.notes[i];
+    var done = cur.done.filter(function(n){ return n !== i; });
+    cur = { done: done, notes: cur.notes, memo: cur.memo || '' };
+    writeDay(sel, cur);
+    var row = boardEl.children[i];
+    if (row){
+      row.classList.remove('done');
+      var b = row.querySelector('.core');
+      if (b) b.setAttribute('aria-pressed', 'false');
+    }
+    var hint = $('boardHint');
+    if (hint) hint.textContent = '누를 때마다 나무가 자라요';
+    renderScene(false);
+    renderWeek();
+    renderForest();
+    if (i === MEETING_IDX) syncSeminarStates();
+    return true;
+  }
   function insertChip(i, label){
     var inp = noteInputs[i];
     var v = inp.value || '';
@@ -1913,6 +1940,7 @@
       notePrevVals[i] = nextVal;
       scheduleNote(i); syncChipStates(i); if (i === MEETING_IDX) syncSeminarStates();
       if (!prevVal.trim() && nextVal.trim()) autoCheckFromNote(i);
+      else if (prevVal.trim() && !nextVal.trim()) autoUncheckFromNote(i);
     });
     inp.addEventListener('change', function(){ saveNote(i, sel); inp.placeholder = it.ph; });
     inp.addEventListener('blur', function(){ inp.placeholder = it.ph; saveNote(i, sel); });
