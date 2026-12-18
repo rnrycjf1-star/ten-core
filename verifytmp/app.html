@@ -762,7 +762,7 @@ window.addEventListener('unhandledrejection', function(e){ var r=e && e.reason; 
 
     <section class="card board" id="boardCard" aria-label="10코어 항목">
       <div class="card-head">
-        <h2 id="boardTitle">오늘의 10코어</h2>
+        <h2>오늘의 10코어</h2>
         <span class="hint" id="boardHint">누를 때마다 나무가 자라요</span>
       </div>
       <div class="grid" id="board"></div>
@@ -1877,8 +1877,6 @@ window.addEventListener('unhandledrejection', function(e){ var r=e && e.reason; 
   function renderHead(){
     var d = parseISO(sel);
     $('dayTitle').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DOW[d.getDay()] + '요일';
-    var boardTitle = $('boardTitle');
-    if (boardTitle) boardTitle.textContent = (sel === todayISO()) ? '오늘의 10코어' : ((d.getMonth() + 1) + '월 ' + d.getDate() + '일의 10코어');
 
     var t = todayISO();
     var diff = Math.round((parseISO(t) - parseISO(sel)) / 86400000);
