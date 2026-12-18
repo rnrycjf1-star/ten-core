@@ -426,6 +426,15 @@
     display:block;width:100%;height:auto;margin-top:8px;
     border-radius:16px;border:1px solid var(--line);background:#fff;
   }
+  .preview-hint{
+    margin:8px 2px 0;font-family:var(--font-b);font-size:12.5px;font-weight:700;
+    line-height:1.45;color:var(--ink-2);
+  }
+  .preview-hint-sub{
+    display:block;margin-top:3px;font-size:11.5px;font-weight:500;
+    line-height:1.45;color:#4F6349;
+  }
+  .preview-hint-sub[hidden]{display:none}
 
   /* ---------- diamond forest ---------- */
   .forest{
@@ -785,6 +794,7 @@
         <h2>캡처 미리보기</h2>
         <button type="button" class="navbtn" id="btnClosePreview" style="padding:4px 10px;min-height:32px;font-size:12px">닫기</button>
       </div>
+      <p class="preview-hint" id="previewHint">💡 이미지를 길게 누르면 저장·공유할 수 있어요<span class="preview-hint-sub" id="previewHintSub" hidden>카톡에서는 '이미지 저장' 또는 '공유'를 선택하세요 · 일반 브라우저로 열면 바로 다운로드돼요.</span></p>
       <img id="previewImg" alt="오늘의 나무와 다이아몬드 숲 전체 캡처 미리보기">
     </div>
   </div>
@@ -3474,20 +3484,69 @@
     setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
   }
 
+  var IS_KAKAO_TALK = /KAKAOTALK/i.test(navigator.userAgent);
+
+  function openPreviewBox(){
+    $('previewBox').classList.add('show');
+    $('previewBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function setPreviewHintForKakao(on){
+    var sub = $('previewHintSub');
+    if (sub) sub.hidden = !on;
+  }
+  if (IS_KAKAO_TALK) setPreviewHintForKakao(true);
+
   $('btnShareImg').addEventListener('click', function(){
     var canvas = renderSummaryCanvas();
+    $('previewImg').src = canvas.toDataURL('image/png');
+
+    if (IS_KAKAO_TALK){
+      setPreviewHintForKakao(true);
+      openPreviewBox();
+      showToast("카톡에서는 아래 이미지를 길게 눌러 '이미지 저장' 또는 '공유'해 주세요!", { ms: 4600 });
+      return;
+    }
+
     canvas.toBlob(function(blob){
-      if (!blob){ showToast('이미지 생성에 실패했어요.'); return; }
-      triggerDownload(blob);
-      showToast('전체 이미지를 만들었어요! 공유 창에서 카카오톡을 선택해 보세요.');
+      if (!blob){ openPreviewBox(); showToast('이미지 생성에 실패했어요.'); return; }
+      var fileName = '10코어_다이아몬드숲_' + sel + '.png';
+      var file = null;
+      try { file = new File([blob], fileName, { type: 'image/png' }); } catch(e){ file = null; }
+
+      var canWebShare = false;
+      if (file && typeof navigator.share === 'function' && typeof navigator.canShare === 'function'){
+        try { canWebShare = !!navigator.canShare({ files: [file] }); } catch(e){ canWebShare = false; }
+      }
+
+      function downloadFallback(){
+        triggerDownload(blob);
+        openPreviewBox();
+      }
+
+      if (canWebShare){
+        try {
+          navigator.share({ files: [file], title: '10코어 다이아몬드 숲' }).catch(function(err){
+            if (err && err.name === 'AbortError') return;
+            downloadFallback();
+            showToast('공유 창을 열지 못해 이미지를 다운로드했어요. 아래 미리보기에서 확인해 주세요.', { ms: 4000 });
+          });
+        } catch(e){
+          downloadFallback();
+          showToast('공유 창을 열지 못해 이미지를 다운로드했어요. 아래 미리보기에서 확인해 주세요.', { ms: 4000 });
+        }
+        return;
+      }
+
+      downloadFallback();
+      showToast('이미지를 다운로드했어요. 아래 미리보기에서도 확인할 수 있어요.');
     }, 'image/png');
   });
 
   $('btnPreviewImg').addEventListener('click', function(){
     var canvas = renderSummaryCanvas();
     $('previewImg').src = canvas.toDataURL('image/png');
-    $('previewBox').classList.add('show');
-    $('previewBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    openPreviewBox();
   });
 
   $('btnClosePreview').addEventListener('click', function(){
