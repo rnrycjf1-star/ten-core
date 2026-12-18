@@ -332,6 +332,36 @@
   .chip-undo:active{transform:scale(.96)}
   @keyframes chipBump{0%,100%{transform:none}28%{transform:translateX(-3px)}58%{transform:translateX(3px)}}
   .chip-unit.bump{animation:chipBump .32s ease}
+
+  /* ---------- 날짜별 세미나 추천 칩 (2026년 12월 EagleDream Group 일정) ---------- */
+  .seminar-box{
+    display:flex;flex-direction:column;gap:7px;min-width:0;
+    padding:8px 9px 9px;border-radius:14px;
+    background:linear-gradient(180deg,#FFF9EA,#FFF3D6);
+    border:1px solid #EBD39B;
+  }
+  .seminar-box[hidden]{display:none}
+  .seminar-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-width:0}
+  .seminar-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-family:var(--font-d);font-weight:400;font-size:12px;line-height:1.2;color:#6B4700;
+    background:#FFE9B8;border:1px solid #E0BA6E;border-radius:999px;padding:4px 10px;
+  }
+  .seminar-tip{font-size:11.5px;font-weight:600;color:#7A6330;line-height:1.3}
+  .seminar-list{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+  .seminar-chip{
+    display:inline-flex;align-items:center;text-align:left;
+    min-height:44px;padding:8px 13px;max-width:100%;
+    font-family:var(--font-b);font-size:13px;font-weight:700;line-height:1.3;
+    color:#5A3B00;background:#FFFDF6;border:1.5px solid #E2BE73;border-radius:13px;
+    cursor:pointer;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+    transition:transform .1s, background .16s, border-color .16s, color .16s;
+  }
+  .seminar-chip:active{transform:scale(.97);background:#FFEFC7}
+  .seminar-chip.on{background:var(--forest-2);border-color:var(--forest-2);color:#F7FFEE}
+  .seminar-chip.bump{animation:chipBump .32s ease}
+  .seminar-off{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0;font-size:12.5px;font-weight:600;line-height:1.4;color:#5C5A3A}
+  .seminar-off .seminar-badge{background:#EEF1E4;border-color:#CBD4BC;color:#3F5238}
   @keyframes noteGlow{0%{box-shadow:0 0 0 0 rgba(107,164,92,.55)}100%{box-shadow:0 0 0 7px rgba(107,164,92,0)}}
   .core-note.pulse{border-color:#8FBF72;animation:noteGlow .55s ease-out}
   .core-note.need{border-color:var(--gold);background:var(--gold-soft)}
@@ -373,9 +403,17 @@
   .toast{
     margin:0;font-size:12.5px;color:#3E6B33;text-align:center;
     opacity:0;transform:translateY(-4px);transition:opacity .25s, transform .25s;
-    min-height:0;
+    min-height:0;pointer-events:none;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 8px;
   }
   .toast.show{opacity:1;transform:translateY(0)}
+  .toast-undo{
+    pointer-events:auto;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;
+    font-family:var(--font-b);font-size:12.5px;font-weight:700;line-height:1;
+    color:#F7FFEE;background:linear-gradient(180deg,#3C6B45,#28503A);border:1px solid #28503A;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .toast-undo:active{transform:scale(.96)}
 
   .preview-box{display:none}
   .preview-box.show{display:block}
@@ -531,6 +569,106 @@
     border:1px solid #8A5710;
   }
 
+  /* ---------- 음원 추천 · 시청 기록 (10코어 3번 '음원 듣기') ---------- */
+  .media-panel{
+    display:flex;flex-direction:column;gap:8px;min-width:0;
+    margin-top:3px;padding:10px 10px 11px;
+    background:linear-gradient(180deg,#FBF8EA,#F5F0DB);
+    border:1.5px dashed #B9CFA0;border-radius:15px;
+  }
+  .media-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .media-groups{display:flex;gap:5px;min-width:0}
+  .mg{
+    min-height:44px;padding:0 11px;border-radius:999px;cursor:pointer;
+    font-family:var(--font-b);font-size:12px;font-weight:700;
+    color:#4C6B3E;background:#FFFDF6;border:1.5px solid #D5E4C1;
+    white-space:nowrap;
+    transition:transform .1s, background .16s, border-color .16s, color .16s;
+  }
+  .mg:active{transform:scale(.96)}
+  .mg.on{color:#F7FFEE;background:linear-gradient(180deg,#3C6B45,#28503A);border-color:#28503A}
+  .media-count{font-family:var(--font-m);font-size:11px;color:var(--muted);white-space:nowrap}
+
+  .media-idle{display:flex;flex-direction:column;gap:6px}
+  .media-pick{
+    min-height:48px;border-radius:13px;cursor:pointer;
+    font-family:var(--font-b);font-size:14px;font-weight:800;
+    color:#F7FFEE;background:linear-gradient(180deg,#3C6B45,#28503A);
+    border:1px solid #28503A;box-shadow:0 8px 16px -12px rgba(31,64,44,.8);
+    transition:transform .1s;
+  }
+  .media-pick:active{transform:scale(.98)}
+  .media-hint{margin:0;font-size:11px;line-height:1.45;color:var(--muted);text-align:center}
+
+  .media-rec{
+    display:flex;flex-direction:column;gap:7px;min-width:0;
+    padding:11px;background:#FFFDF6;border:1.5px solid #CFE0B4;border-radius:14px;
+    box-shadow:0 8px 18px -16px rgba(34,66,47,.5);
+  }
+  .media-rec.done{border-color:#B9D695;background:linear-gradient(180deg,#FFFDF6,#F6FAEC)}
+  .media-meta{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+  .media-badge{
+    display:inline-flex;align-items:center;gap:4px;
+    font-family:var(--font-d);font-weight:400;font-size:11px;color:#3E6B33;
+    background:var(--leaf-wash);border:1px solid #C3DCA6;border-radius:999px;padding:2px 8px;
+    white-space:nowrap;
+  }
+  .media-badge.done{color:#7A4A00;background:var(--gold-soft);border-color:var(--gold-2)}
+  .media-time{font-family:var(--font-m);font-size:11.5px;color:var(--muted)}
+  .media-title{margin:0;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:break-word}
+  .media-ch{margin:0;font-size:11.5px;line-height:1.4;color:var(--muted);word-break:break-word}
+  .media-inline{color:#2F5B39;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .media-cycle{margin:0;font-size:11px;line-height:1.4;color:#7A4A00;background:var(--gold-soft);border:1px solid var(--gold-2);border-radius:9px;padding:5px 8px}
+
+  .media-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+  .media-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:3px;
+    min-height:44px;padding:0 8px;border-radius:12px;cursor:pointer;
+    font-family:var(--font-b);font-size:12.5px;font-weight:700;line-height:1.15;
+    text-align:center;text-decoration:none;
+    color:#2F5B39;background:#F3F8E8;border:1.5px solid #C9DDB0;
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .1s, background .16s;
+  }
+  .media-btn:active{transform:scale(.96);background:#E3F0CE}
+  .media-btn.done{color:#F7FFEE;background:linear-gradient(180deg,#3C6B45,#28503A);border-color:#28503A}
+  .media-btn.wide{grid-column:1 / -1}
+
+  .media-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .media-field span{font-size:11.5px;font-weight:700;color:#4C6B3E}
+  .media-field textarea{
+    width:100%;resize:vertical;min-height:56px;
+    font-family:var(--font-b);font-size:13px;line-height:1.5;color:var(--ink);
+    background:#FFFDF8;border:1px solid #E7E1CC;border-radius:11px;
+    padding:8px 10px;-webkit-appearance:none;appearance:none;
+  }
+  .media-field textarea::placeholder{color:#A9B3A0}
+  .media-field textarea:focus{outline:none;border-color:#A9C48A;background:#fff}
+
+  .media-list{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .media-list-h{margin:2px 0 0;font-family:var(--font-d);font-weight:400;font-size:12.5px;color:var(--forest-2)}
+  .media-list-h b{font-family:var(--font-m);font-weight:700;font-size:12px}
+  .media-li{padding:8px 9px;background:#FFFDF6;border:1px solid #E3E8D3;border-radius:12px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .media-li.active{border-color:#9CBE7B;box-shadow:0 0 0 1.5px rgba(156,190,123,.35)}
+  .media-li-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0}
+  .media-li-title{margin:0;flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.4;color:var(--ink);word-break:break-word}
+  .media-li-btns{display:flex;gap:4px;flex:0 0 auto}
+  .media-edit{
+    flex:0 0 44px;width:44px;min-height:44px;padding:0;border-radius:10px;cursor:pointer;
+    font-size:14px;line-height:1;background:var(--leaf-wash);border:1px solid #C9DDB0;color:#2F5B39;
+  }
+  .media-edit:active{transform:scale(.95)}
+  .media-del{
+    flex:0 0 44px;width:44px;min-height:44px;padding:0;border-radius:10px;cursor:pointer;
+    font-family:var(--font-b);font-size:11.5px;font-weight:700;line-height:1;
+    background:#FDF1EC;border:1px solid #EBCFC3;color:#A14A32;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .media-del:active{transform:scale(.95);background:#F8E2D9}
+  .media-li-meta{margin:0;font-size:10.5px;line-height:1.4;color:var(--muted);word-break:break-word}
+  .media-li-line{margin:0;font-size:11.5px;line-height:1.45;color:#3D5340;word-break:break-word;white-space:pre-line}
+  .media-li-line b{font-weight:800;color:#2F5B39;margin-right:4px}
+
   /* ---------- wider screens ---------- */
   @media (min-width: 780px){
     .app{
@@ -614,7 +752,10 @@
       <button type="button" class="share-btn primary" id="btnShareImg">📸 전체 캡처 · 공유</button>
       <button type="button" class="share-btn" id="btnPreviewImg">👀 미리보기</button>
     </div>
-    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span id="toastMsg"></span>
+      <button type="button" class="toast-undo" id="toastUndo" hidden>↩ 되돌리기</button>
+    </div>
 
     <div class="preview-box card" id="previewBox">
       <div class="card-head" style="margin-bottom:2px">
@@ -699,6 +840,106 @@
   /* 팀원 공유용: 초기 예시 칩 없이 빈 상태로 시작한다.
      (ITEMS 순서와 1:1이지만 기본값은 비어 있고, 각자 입력한 표현만 localStorage에 저장) */
   var PRESET_DEFAULTS = [];
+
+  /* ---------- 2026년 12월 EagleDream Group 세미나 일정 (울산·부산·대구 + 온라인 · 온라인 일정은 유튜브/줌) ----------
+     출처: 2026년 12월 EagleDream Group 세미나 일정표 이미지 (2026-12-18 반영).
+     칩 정렬은 부산 → 울산 → 대구 → 온라인 → 기타 순. 12-25는 성탄 휴강. */
+  var SEMINAR_REGION_RANK = { '부산': 0, '울산': 1, '대구': 2, '온라인': 3, '기타': 4 };
+  var SEMINAR_SCHEDULE = {
+    '2026-12-01': [
+      { r: '온라인', t: '온라인 OM (유튜브-이글드림) 10:00 / 21:00' }
+    ],
+    '2026-12-03': [
+      { r: '울산', t: '울산 제품 (옵티미스트·허말무) 10:30' },
+      { r: '울산', t: '울산 OM (박진국) 19:30' },
+      { r: '대구', t: '대구 OM (김건희) 10:30' },
+      { r: '대구', t: '대구 OM (권상혁) 19:30' }
+    ],
+    '2026-12-04': [
+      { r: '부산', t: '부산 OM (이선미) 10:30' },
+      { r: '온라인', t: '온라인 FEN 줌링크 21:00' }
+    ],
+    '2026-12-05': [
+      { r: '부산', t: '부산 DBC 1주차 (10:30 · 감하니/박진국)' },
+      { r: '울산', t: '울산 DBC 1주차 (10:30 · 마리아/한순영)' },
+      { r: '대구', t: '대구 DBC 1주차 (10:30 · 장선미/이창선)' }
+    ],
+    '2026-12-07': [
+      { r: '온라인', t: '온라인 이글톡톡 (유튜브) 08:00' }
+    ],
+    '2026-12-08': [
+      { r: '온라인', t: '온라인 OM (유튜브-이글드림) 10:00 / 21:00' }
+    ],
+    '2026-12-10': [
+      { r: '울산', t: '울산 OM (이혜경) 10:30' },
+      { r: '대구', t: '대구 OM (김정은) 10:30' },
+      { r: '대구', t: '대구 OM (정순욱) 19:30' },
+      { r: '부산', t: '부산 Special Day 시즌4 (19:30 · 김형욱)' },
+      { r: '울산', t: '울산 Special Day 시즌4 (19:30 · 이상호)' }
+    ],
+    '2026-12-11': [
+      { r: '부산', t: '부산 OM (윤현수) 10:30' },
+      { r: '온라인', t: '온라인 FEN 줌링크 21:00' }
+    ],
+    '2026-12-12': [
+      { r: '부산', t: '부산 DBC 2주차 (10:30 · 김인숙/최한욱)' },
+      { r: '울산', t: '울산 DBC 2주차 (10:30 · 김세영/권지수)' },
+      { r: '대구', t: '대구 DBC 2주차 (10:30 · 장혜정/안수진)' }
+    ],
+    '2026-12-15': [
+      { r: '기타', t: '거제 소노캄 비전업 세미나 (1박2일 · Q.2 이상)' }
+    ],
+    '2026-12-16': [
+      { r: '기타', t: '거제 소노캄 비전업 세미나 (1박2일 · Q.2 이상)' }
+    ],
+    '2026-12-17': [
+      { r: '부산', t: '부산 FOM (허희정) 11:00' },
+      { r: '부산', t: '부산 FOM (권상혁) 20:00' },
+      { r: '울산', t: '울산 FOM (송현심) 11:00' },
+      { r: '울산', t: '울산 FOM (김은숙) 19:30' },
+      { r: '대구', t: '대구 FOM 서점2층 (박정미) 11:00' },
+      { r: '대구', t: '대구 FOM 서점2층 (성복희) 19:30' }
+    ],
+    '2026-12-18': [
+      { r: '부산', t: '부산 OM (박현주) 10:30' },
+      { r: '온라인', t: '온라인 FEN 줌링크 (본사제품) 21:00' }
+    ],
+    '2026-12-19': [
+      { r: '부산', t: '부산 DBC 3주차 (10:30 · 정진화/김기수)' },
+      { r: '울산', t: '울산 DBC 3주차 (10:30 · 권소희/성종효)' },
+      { r: '대구', t: '대구 DBC 3주차 (10:30 · 강소영/박병직)' }
+    ],
+    '2026-12-21': [
+      { r: '온라인', t: '온라인 이글톡톡 (유튜브) 08:00' }
+    ],
+    '2026-12-22': [
+      { r: '온라인', t: '온라인 OM (유튜브-이글드림) 10:00 / 21:00' }
+    ],
+    '2026-12-24': [
+      { r: '울산', t: '울산 OM (김경화) 10:30' },
+      { r: '대구', t: '대구 OM (권소희) 10:30' }
+    ],
+    '2026-12-31': [
+      { r: '울산', t: '울산 OM (김종희) 10:30' }
+    ]
+  };
+  var SEMINAR_HOLIDAYS = { '2026-12-25': '성탄 휴강' };
+  /* 부산 → 울산 → 대구 → 온라인 → 기타 순으로 정렬해 둔 목록 (같은 지역 안에서는 적힌 순서 그대로) */
+  var SEMINAR_SORTED = (function(){
+    var out = {};
+    for (var k in SEMINAR_SCHEDULE){
+      if (!Object.prototype.hasOwnProperty.call(SEMINAR_SCHEDULE, k)) continue;
+      var arr = SEMINAR_SCHEDULE[k].map(function(x, idx){ return { r: x.r, t: x.t, o: idx }; });
+      arr.sort(function(a, b){
+        var ra = SEMINAR_REGION_RANK[a.r], rb = SEMINAR_REGION_RANK[b.r];
+        if (ra == null) ra = 9; if (rb == null) rb = 9;
+        return (ra !== rb) ? (ra - rb) : (a.o - b.o);
+      });
+      out[k] = arr;
+    }
+    return out;
+  })();
+
   var presets = loadPresets();
   var undoChip = null;
   var undoTimer = null;
@@ -815,6 +1056,122 @@
       }
     }
   }
+
+  /* ---------- 날짜별 세미나 추천 칩 (미팅 참석 = 항목 3) ---------- */
+  var MEETING_IDX = 3;
+  var seminarPanel = null;
+  function seminarHeadText(iso){
+    if (iso === todayISO()) return '📅 오늘 추천 미팅';
+    var d = parseISO(iso);
+    return '📅 ' + (d.getMonth() + 1) + '/' + d.getDate() + ' (' + DOW[d.getDay()] + ') 추천 미팅';
+  }
+  function syncSeminarStates(){
+    if (!seminarPanel || seminarPanel.hidden) return;
+    var v = noteInputs[MEETING_IDX] ? noteInputs[MEETING_IDX].value : '';
+    var chips = seminarPanel.querySelectorAll('.seminar-chip');
+    for (var k = 0; k < chips.length; k++){
+      var lab = chips[k].getAttribute('data-label') || '';
+      var on = hasChip(v, lab);
+      chips[k].classList.toggle('on', on);
+      chips[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+      chips[k].setAttribute('aria-label', (on ? '메모에 이미 있음 · ' : '메모에 넣고 도장 찍기 · ') + lab);
+    }
+  }
+  function bumpSeminarChip(label){
+    if (!seminarPanel || seminarPanel.hidden) return;
+    var nl = normChip(label);
+    var chips = seminarPanel.querySelectorAll('.seminar-chip');
+    for (var k = 0; k < chips.length; k++){
+      if (normChip(chips[k].getAttribute('data-label')) === nl){
+        bumpEl(chips[k], 'bump', 420);
+        break;
+      }
+    }
+  }
+  function renderSeminars(){
+    if (!seminarPanel) return;
+    var box = seminarPanel;
+    box.innerHTML = '';
+    var list = SEMINAR_SORTED[sel];
+    var off = SEMINAR_HOLIDAYS[sel];
+    if ((!list || !list.length) && !off){
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    box.setAttribute('aria-label', seminarHeadText(sel).replace(/^📅\s*/, '') + ' · 세미나');
+    if (off){
+      var offWrap = document.createElement('div');
+      offWrap.className = 'seminar-off';
+      var ob = document.createElement('span');
+      ob.className = 'seminar-badge';
+      ob.textContent = '📅 ' + seminarHeadText(sel).replace(/^📅\s*/, '').replace('추천 미팅', off);
+      var ot = document.createElement('span');
+      ot.textContent = '이 날은 세미나 일정이 없어요.';
+      offWrap.appendChild(ob); offWrap.appendChild(ot);
+      box.appendChild(offWrap);
+      return;
+    }
+    var head = document.createElement('div');
+    head.className = 'seminar-head';
+    var badge = document.createElement('span');
+    badge.className = 'seminar-badge';
+    badge.textContent = seminarHeadText(sel);
+    var tip = document.createElement('span');
+    tip.className = 'seminar-tip';
+    tip.textContent = '누르면 메모 입력 ＋ 도장';
+    head.appendChild(badge); head.appendChild(tip);
+    box.appendChild(head);
+    var row = document.createElement('div');
+    row.className = 'seminar-list';
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', '세미나 추천');
+    for (var k = 0; k < list.length; k++){
+      (function(item){
+        var cb = document.createElement('button');
+        cb.type = 'button';
+        cb.className = 'seminar-chip';
+        cb.setAttribute('data-label', item.t);
+        cb.setAttribute('data-region', item.r);
+        cb.textContent = item.t;
+        cb.addEventListener('click', function(){ insertSeminar(item.t); });
+        row.appendChild(cb);
+      })(list[k]);
+    }
+    box.appendChild(row);
+    syncSeminarStates();
+  }
+  function insertSeminar(label){
+    var i = MEETING_IDX;
+    var inp = noteInputs[i];
+    var v = inp.value || '';
+    if (hasChip(v, label)){
+      bumpSeminarChip(label);
+      showToast('이미 메모에 들어 있어요.');
+      return;
+    }
+    var base = v.replace(/[\s,，、]+$/, '');
+    var nv = base ? (base + ', ' + label) : label;
+    if (noteTimers[i]){ clearTimeout(noteTimers[i]); delete noteTimers[i]; }
+    inp.value = nv;
+    if (!cur.notes) cur.notes = {};
+    cur.notes[i] = nv;
+    var set = {};
+    cur.done.forEach(function(n){ set[n] = 1; });
+    var wasOn = !!set[i];
+    var wasFull = cur.done.length === 10;
+    set[i] = 1;
+    var done = Object.keys(set).map(Number).sort(function(a, b){ return a - b; });
+    cur = { done: done, notes: cur.notes, memo: cur.memo || '' };
+    writeDay(sel, cur);
+    renderAll(wasOn ? -1 : i);
+    bumpEl(inp, 'pulse', 650);
+    if (!wasOn){
+      thunk();
+      if (done.length === 10 && !wasFull) fullChime();
+    }
+    showToast('‘' + label + '’ 메모에 넣고 미팅 참석 도장을 찍었어요.');
+  }
   function setNoteValue(i, nv){
     noteInputs[i].value = nv;
     saveNote(i, sel);
@@ -925,6 +1282,97 @@
     bumpChip(u.i, u.label);
     showToast('‘' + u.label + '’ 칩을 되돌렸어요.');
   }
+
+  /* ---------- 암웨이 음원 영상 풀 (work/ten-core-public/videos.json · 2026-12-18 검증) ---------- */
+  var MEDIA_VIDEOS = [
+    {"id": "LplDGrul7O0", "title": "이글드림그룹 권인건&윤영미fca 인트로영상", "channel": "CRYSTAL AMWAY", "duration": "2:45", "seconds": 165, "group": "short"},
+    {"id": "7n-ZG96M4Pg", "title": "이글드림 탑리더 F.CA 권인건 2026 신년 새해 메세지", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "3:16", "seconds": 196, "group": "short"},
+    {"id": "EzTpQnDagNk", "title": "딱 3분이면 끝! 실전 암웨이 사업설명", "channel": "안다 모른다", "duration": "3:18", "seconds": 198, "group": "short"},
+    {"id": "9qnhVKYaEnI", "title": "매일 아침 암웨이 성공 확언.매일 따라하면 높은 에너지가 성공으로 이끄는 확언", "channel": "성공 마인드 셋", "duration": "4:06", "seconds": 246, "group": "short"},
+    {"id": "GHtG2Sghpps", "title": "10코어 3번 음원듣기 엄파란 다이아몬드 10core no3. mp3 listen", "channel": "빅드림 TV", "duration": "5:27", "seconds": 327, "group": "short"},
+    {"id": "8dz6esEWEwI", "title": "암웨이 창업이념과 가치", "channel": "한국암웨이 | Amway Korea", "duration": "5:45", "seconds": 345, "group": "short"},
+    {"id": "ORa3KI5bQTE", "title": "20210911 WWDB K FED 김경희 김석진 FDIA 인정식", "channel": "지호락TV", "duration": "6:02", "seconds": 362, "group": "short"},
+    {"id": "LEgOpmLqi3c", "title": "암웨이 사업설명 처음 해보신다구요?", "channel": "미라클훈", "duration": "6:04", "seconds": 364, "group": "short"},
+    {"id": "OpV8XUZrCQs", "title": "권인건 FCA 실시간", "channel": "방바라방 bangbarabang", "duration": "6:15", "seconds": 375, "group": "short"},
+    {"id": "cGviLJaoC7g", "title": "암웨이 WWDB-K FED 김일두리더님 랩업 스피치", "channel": "선한 부자 이 희정아녜스", "duration": "6:22", "seconds": 382, "group": "short"},
+    {"id": "IpRfx4pUAqI", "title": "10코어 명단작성 월드와이드 시스템 암웨이 사업의 기초 김성화 다이아몬드WWDB-K SYSTEM List Making", "channel": "빅드림 TV", "duration": "6:24", "seconds": 384, "group": "short"},
+    {"id": "758wOuJgh_U", "title": "암웨이사업 이해하기 - 커피스토리 / 우유스토리(7분)", "channel": "인디언카페", "duration": "7:00", "seconds": 420, "group": "short"},
+    {"id": "p9cWpTspofE", "title": "초간단) What Is Amway 초간단 암웨이사업설명", "channel": "흥오른 뚜잇츄", "duration": "7:15", "seconds": 435, "group": "short"},
+    {"id": "xdYv3Hhac9Q", "title": "권인건. 윤영미리더님", "channel": "최네프", "duration": "7:31", "seconds": 451, "group": "short"},
+    {"id": "0Gsh__TTjx4", "title": "암웨이 WWDBK-뉴어취버스 세미나-김 일두리더님", "channel": "선한 부자 이 희정아녜스", "duration": "9:27", "seconds": 567, "group": "short"},
+    {"id": "ki-y5C1OKU8", "title": "암웨이 사업 \"나 그거 알아\" 이 말 버리고 1년 만에 다이아몬드 갔습니다 (5년 정체 끝낸 비결)", "channel": "지니의 성공램프-암웨이", "duration": "9:33", "seconds": 573, "group": "short"},
+    {"id": "-cWvOk1HYg8", "title": "암웨이 성공자의 10가지 습관 (10CORE)", "channel": "SunnyABO", "duration": "10:15", "seconds": 615, "group": "short"},
+    {"id": "zrv0OiZvUUg", "title": "왜 누구는 포기하고 누구는 다이아몬드가 될까? (진짜 이유 4가지)", "channel": "지니의 성공램프-암웨이", "duration": "10:27", "seconds": 627, "group": "short"},
+    {"id": "rOLnDTOdFm4", "title": "다이아몬드 스폰서가 신규 파트너를 2년 만에 다이아로 만든 방법 | 스폰서/ 파트너 대담", "channel": "지니의 성공램프-암웨이", "duration": "10:48", "seconds": 648, "group": "short"},
+    {"id": "zLpT-3jbvw4", "title": "암웨이 수석다이아몬드 마법의 성공노트 책 출간 저자 손재모 억소리 나는 인터뷰 #암웨이 #수석다이아몬드 #손재모", "channel": "돈스멜 Donsmell", "duration": "12:00", "seconds": 720, "group": "short"},
+    {"id": "678qBBVmz10", "title": "암웨이가 뭐야?? 암웨이 비지니스 개념 정리", "channel": "JMTV 손재모TV", "duration": "12:36", "seconds": 756, "group": "short"},
+    {"id": "ULYkc57Cgs8", "title": "암웨이 사업, 열심히 했는데 어렵다고 느끼는 사람들의 공통점과 그 해결책", "channel": "지니의 성공램프-암웨이", "duration": "13:36", "seconds": 816, "group": "short"},
+    {"id": "92Au49Njd18", "title": "암웨이 나이 4년8개월 F.EDC 서은혜 Amway Alive 인터뷰 \"나를사랑하는시간\"", "channel": "서은혜", "duration": "15:07", "seconds": 907, "group": "short"},
+    {"id": "st0NsZ3D2Rc", "title": "내사업 마인드 (자세 zoom) #암웨이", "channel": "방바라방 bangbarabang", "duration": "17:10", "seconds": 1030, "group": "short"},
+    {"id": "39eoPIQfrP0", "title": "왜 하는가 암웨이 ? By. 맨디의 키노트", "channel": "맨디의 키노트Mandy’s keynote", "duration": "17:45", "seconds": 1065, "group": "short"},
+    {"id": "xnxPeosPtE4", "title": "브론즈 STP (소비자대상 15분 간단 암웨이 사업설명)", "channel": "JMTV 손재모TV", "duration": "17:56", "seconds": 1076, "group": "short"},
+    {"id": "CeyjVtLaWW4", "title": "김민기의 Amway Insight - 열심히 일할수록 가난해지는 이유", "channel": "Gemstone TV", "duration": "18:05", "seconds": 1085, "group": "short"},
+    {"id": "nDLrL3oCLhc", "title": "말은쉽다10코어 최종(#암웨이, #이글드림, #부자 #성공 #자기계발 #동기부여)", "channel": "안다 모른다", "duration": "21:37", "seconds": 1297, "group": "short"},
+    {"id": "S8QZ8t6HtbM", "title": "먼저 시작하고 나중에 완벽해져라! / EDC 손재모", "channel": "JMTV 손재모TV", "duration": "21:38", "seconds": 1298, "group": "short"},
+    {"id": "OxeyGamfvJg", "title": "권인건 리더님", "channel": "아름", "duration": "22:03", "seconds": 1323, "group": "short"},
+    {"id": "4ZCNfV-dAQU", "title": "목표있고 비젼있어도 성장이 느린 리더의 5가지 특징 _ Amway business knowhow", "channel": "맨디의 키노트Mandy’s keynote", "duration": "22:10", "seconds": 1330, "group": "short"},
+    {"id": "ItoPCZwskUI", "title": "박철웅 크라운 - 리더의 자세 1 - 실력", "channel": "better lives amway", "duration": "22:48", "seconds": 1368, "group": "short"},
+    {"id": "DPIhmIpv3FM", "title": "암웨이WWDB-KOREA 뉴 다야몬드 인정식 FED(남동체육관)", "channel": "선한 부자 이 희정아녜스", "duration": "25:25", "seconds": 1525, "group": "short"},
+    {"id": "13orQjriiXw", "title": "성공하는 리더의 강력한 2가지 무기 / 손재모EDC", "channel": "JMTV 손재모TV", "duration": "25:59", "seconds": 1559, "group": "short"},
+    {"id": "D5a3XkJO7vQ", "title": "실전 RRTM - US Diamond 이형욱", "channel": "이형욱 TV", "duration": "26:35", "seconds": 1595, "group": "short"},
+    {"id": "-99fdQwF7vw", "title": "알기 쉽게 설명하는 암웨이 사업 소득의 원리 / 손재모EDC", "channel": "JMTV 손재모TV", "duration": "27:15", "seconds": 1635, "group": "short"},
+    {"id": "MUPjDmHaxzw", "title": "암웨이 WWDB-KOREA 류지민수석리더님", "channel": "선한 부자 이 희정아녜스", "duration": "28:12", "seconds": 1692, "group": "short"},
+    {"id": "P1UyLOzyQX4", "title": "22.12.6 오후 OM l Q.EMD 권지수 리더 \"Why Amway - 성장 스토리\"", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "38:29", "seconds": 2309, "group": "long"},
+    {"id": "nek6807rchE", "title": "FCA 윤영미 리더님 Helping People Live Better Lives", "channel": "오늘은지슈", "duration": "39:28", "seconds": 2368, "group": "long"},
+    {"id": "wH2_Q5biGto", "title": "100가지꿈을적어라 -리드데브리스 (암웨이 오디오)", "channel": "너의 꿈을_Freedraw", "duration": "41:44", "seconds": 2504, "group": "long"},
+    {"id": "kSHqSZ_w5QA", "title": "임용선 다이아몬드 - 인생 2막 가슴 뛰는 암웨이로 성공의 길에 서다 (2018)", "channel": "암웨이 오디오 (Amway Audio)", "duration": "44:42", "seconds": 2682, "group": "long"},
+    {"id": "-1ju3BY2v90", "title": "성공을 부르는(성공자들은 반드시 가지고 있는) 핵심 마인드 5가지 - 이동산 수석다이아몬드", "channel": "암웨이동산", "duration": "45:31", "seconds": 2731, "group": "long"},
+    {"id": "8P7FGCJmQpk", "title": "사업성장의 원동력 감사하는 마음 - 암웨이 윤영미 FCA", "channel": "너의 꿈을_Freedraw", "duration": "47:35", "seconds": 2855, "group": "long"},
+    {"id": "FXMC7f8tvJ4", "title": "암웨이성공의 기본 10-CORE 조양현", "channel": "조양현-드림메이커", "duration": "48:00", "seconds": 2880, "group": "long"},
+    {"id": "5y-7LyHI5gc", "title": "암웨이 비지니스 핸드북 10core", "channel": "Factory Dream", "duration": "48:25", "seconds": 2905, "group": "long"},
+    {"id": "6iIYtHXGr-Y", "title": "김병주 다이아몬드 - 내 삶을 바꾸는 진짜목표와 자존감세우기 2017", "channel": "암웨이 오디오 (Amway Audio)", "duration": "48:42", "seconds": 2922, "group": "long"},
+    {"id": "l1RAyZ_X0SQ", "title": "리치디보스 스프링랠리 게스트 권인& 윤영미", "channel": "KBS ADAnet", "duration": "49:15", "seconds": 2955, "group": "long"},
+    {"id": "Cy83z7VpUb4", "title": "정은숙F 트리플 - 성공은 생각의 차이 크게 꿈 꾸세요", "channel": "암웨이 오디오 (Amway Audio)", "duration": "49:39", "seconds": 2979, "group": "long"},
+    {"id": "ZOLQ1QFyqgw", "title": "25.12.9 오전 OM l 최선미 리더", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "50:26", "seconds": 3026, "group": "long"},
+    {"id": "Z9Z1hAQ1Qks", "title": "Eagle Dream 오픈미팅 온라인 강의_오후 8시", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "51:33", "seconds": 3093, "group": "long"},
+    {"id": "eA19QL69Khs", "title": "박태용 F.EDC 초보자를위한 암웨이 STP (후원 오디오6)", "channel": "너의 꿈을_Freedraw", "duration": "51:57", "seconds": 3117, "group": "long"},
+    {"id": "eI2UBXaxcRE", "title": "25.10.28 오전 OM l F.EMD 권지수", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "53:01", "seconds": 3181, "group": "long"},
+    {"id": "UMIt_YR_L6s", "title": "박우형 뉴 다이아몬드 - 재미있는 암웨이 초긍정의 마음으로(2017)", "channel": "암웨이 오디오 (Amway Audio)", "duration": "53:15", "seconds": 3195, "group": "long"},
+    {"id": "uDfjugd1jRo", "title": "1.암웨이 오디오 물을 붓기 전에 그릇부터 채우자 정학수 FCA", "channel": "예거드림오디오*", "duration": "54:55", "seconds": 3295, "group": "long"},
+    {"id": "KW1zvEuQ5fM", "title": "암웨이 음원 - 꿈이 있는사람은 늙지 않는다", "channel": "너의 꿈을_Freedraw", "duration": "55:26", "seconds": 3326, "group": "long"},
+    {"id": "Wzj3Z94ScFA", "title": "암웨이 성공 스토리 - 손재모 강한 가족 강한 부모가 되게 해준 암웨이", "channel": "너의 꿈을_Freedraw", "duration": "55:48", "seconds": 3348, "group": "long"},
+    {"id": "iUY-bzZIYUM", "title": "7월 DBC 2주차 1교시 10-CORE", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "55:57", "seconds": 3357, "group": "long"},
+    {"id": "zVtCJiXDPeg", "title": "[2021.08.14] 10 Core - 홍은희 Eme", "channel": "BigDream Amway", "duration": "55:57", "seconds": 3357, "group": "long"},
+    {"id": "yiLslGEPN6c", "title": "사업가라면 꼭 가져야 할 \"성공으로 이끄는 리더의 자세\" / 손재모EDC", "channel": "JMTV 손재모TV", "duration": "56:04", "seconds": 3364, "group": "long"},
+    {"id": "1xqqe4mRIrI", "title": "나까지마 가오루 - 지금이라는 습관으로 Q12 다이아몬드를 목표로", "channel": "암웨이 오디오 (Amway Audio)", "duration": "58:02", "seconds": 3482, "group": "long"},
+    {"id": "ahQAEpqUJsw", "title": "윤영미 FCA//꿈을 향한 열정(3가지 성공 비법)", "channel": "월천카네기", "duration": "59:40", "seconds": 3580, "group": "long"},
+    {"id": "6M26SiTmAbI", "title": "8월 DBC 2주차 1교시 10-CORE", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "59:52", "seconds": 3592, "group": "long"},
+    {"id": "hcybbnRgbXo", "title": "Amway Business System 10 Core #10코어 #10코아 #시스템 #암웨이", "channel": "Hi김성준", "duration": "59:54", "seconds": 3594, "group": "long"},
+    {"id": "bwf9Zqx0OBs", "title": "6월 DBC 2주차 1교시 10-CORE", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "1:00:28", "seconds": 3628, "group": "long"},
+    {"id": "l1Fw0iJgZo0", "title": "윤영미FCA 열정", "channel": "쵸쵸TV", "duration": "1:00:31", "seconds": 3631, "group": "long"},
+    {"id": "1lUDR2LXAto", "title": "12월 DBC 2주차 1교시 10-CORE", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "1:00:32", "seconds": 3632, "group": "long"},
+    {"id": "GNZiR02wFrs", "title": "암웨이사업, 어떻게 해야 되냐구요? / 8STEP(성공의 8단계) 2026 / 손재모 EDC", "channel": "JMTV 손재모TV", "duration": "1:01:11", "seconds": 3671, "group": "long"},
+    {"id": "tyIFep5fPPE", "title": "2026.11.21 10 CORE - 이준순 Diamond", "channel": "드림빙", "duration": "1:01:55", "seconds": 3715, "group": "long"},
+    {"id": "EPVDWh1DwY0", "title": "26.12.8 오전 OM l DIA 주은경", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "1:02:47", "seconds": 3767, "group": "long"},
+    {"id": "AuH5eXs3mpo", "title": "손재모New EDC - 여러분의 1달의 가치는 얼마입니까 (2019-12)", "channel": "암웨이 오디오 (Amway Audio)", "duration": "1:03:10", "seconds": 3790, "group": "long"},
+    {"id": "W1Md_BDcrPU", "title": "Global FCA 오&김과 함께하는 WWDB-K 30주년 기념 스페셜 특강 \"10 Core Part 1\" 임현주 G. EDC (03.17)", "channel": "I DO FCA", "duration": "1:05:30", "seconds": 3930, "group": "long"},
+    {"id": "PXnzbT8m6tc", "title": "박은영리더님 - 꾸준함이 능력이다", "channel": "암웨이 오디오 (Amway Audio)", "duration": "1:07:00", "seconds": 4020, "group": "long"},
+    {"id": "IuQiHG2OFUQ", "title": "Global FCA 오&김과 함께하는 \"골든타임! 텐코아가 답이다!\"임현주 New G. Double", "channel": "I DO FCA", "duration": "1:09:45", "seconds": 4185, "group": "long"},
+    {"id": "zv3ISLfjF5w", "title": "암웨이 사업의 오해와 진실(2026) / 손재모EDC", "channel": "JMTV 손재모TV", "duration": "1:10:35", "seconds": 4235, "group": "long"},
+    {"id": "yLNY-9da7M8", "title": "암웨이사업, 뭘 해야 되냐구요?? / 성공의 습관, 10코어 (2026) / 손재모EDC", "channel": "JMTV 손재모TV", "duration": "1:11:12", "seconds": 4272, "group": "long"},
+    {"id": "3ZXHBHSfY1E", "title": "26.12.1 오전 OM l DIA 안효주", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "1:12:48", "seconds": 4368, "group": "long"},
+    {"id": "bhXC_plW3Ac", "title": "암웨이 사업설명(ver.2026) 손재모EDC", "channel": "JMTV 손재모TV", "duration": "1:12:52", "seconds": 4372, "group": "long"},
+    {"id": "VUQxFjGSZHY", "title": "나의 꿈 나의 암웨이 - 암웨이 김종화 리더님 (후원 오디오 23)", "channel": "너의 꿈을_Freedraw", "duration": "1:13:03", "seconds": 4383, "group": "long"},
+    {"id": "DwhxRtI8i3E", "title": "인생 최고의 기회 - 암웨이 성공 스토리 (이동산EDC)", "channel": "암웨이동산", "duration": "1:16:53", "seconds": 4613, "group": "long"},
+    {"id": "aeKTrqUa75s", "title": "Global FCA 오&김과 함께하는 WWDB-K 30주년 기념 스페셜 특강 \"10 Core Part 2\" 임현주 G. EDC (03.17)", "channel": "I DO FCA", "duration": "1:21:33", "seconds": 4893, "group": "long"},
+    {"id": "ZcQZJz9Xw9k", "title": "26.11.24 오전 OM l EDC 방중하", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "1:24:41", "seconds": 5081, "group": "long"},
+    {"id": "oJ8hpjHXjow", "title": "윤영미 L - 성공으로 이끄는 6가지 사업설명", "channel": "메이크어취브", "duration": "1:25:31", "seconds": 5131, "group": "long"},
+    {"id": "SkMaZ6wTO8o", "title": "Eagle Dream 오픈미팅 온라인 강의_오전 11시", "channel": "OFFICIAL_ EAGLEDREAM", "duration": "1:28:22", "seconds": 5302, "group": "long"}
+  ];
+  var MEDIA_BY_ID = {};
+  for (var mvIdx = 0; mvIdx < MEDIA_VIDEOS.length; mvIdx++) MEDIA_BY_ID[MEDIA_VIDEOS[mvIdx].id] = MEDIA_VIDEOS[mvIdx];
+  var MEDIA_PREFIX = 'ten_core_media_';
+  var MEDIA_GROUP_LABEL = { short: '30분 이내', long: '1시간 전후' };
 
   var PREFIX = 'ten_core_day_';
   var KEY = function(d){ return PREFIX + d; };
@@ -1188,6 +1636,7 @@
   /* ---------- state ---------- */
   var sel = todayISO();
   var cur = readDay(sel);
+  var dayMedia = readDayMedia(sel);
   var todayCache = todayISO();
   var vt = parseISO(sel);
   var view = { y: vt.getFullYear(), m: vt.getMonth() };
@@ -1207,6 +1656,8 @@
   var saveBtns = [];
   var saveBtnTimers = {};
   var lastLv = -1;
+  var mediaPanel = null;
+  var mediaDraftTimer = null;
 
   /* ---------- build checklist once ---------- */
   ITEMS.forEach(function(it, i){
@@ -1225,12 +1676,12 @@
     var inp = document.createElement('input');
     inp.type = 'text';
     inp.className = 'core-note';
-    inp.maxLength = 120;
+    inp.maxLength = (i === 2) ? 600 : (i === MEETING_IDX ? 300 : 120);
     inp.autocomplete = 'off';
     inp.enterKeyHint = 'done';
     inp.placeholder = it.ph;
     inp.setAttribute('aria-label', it.name + ' 내용');
-    inp.addEventListener('input', function(){ scheduleNote(i); syncChipStates(i); });
+    inp.addEventListener('input', function(){ scheduleNote(i); syncChipStates(i); if (i === MEETING_IDX) syncSeminarStates(); });
     inp.addEventListener('change', function(){ saveNote(i, sel); inp.placeholder = it.ph; });
     inp.addEventListener('blur', function(){ inp.placeholder = it.ph; saveNote(i, sel); });
 
@@ -1252,9 +1703,38 @@
     chipRow.setAttribute('aria-label', it.name + ' 자주 쓰는 표현');
 
     chipRows.push(chipRow);
+    if (i === MEETING_IDX){
+      seminarPanel = document.createElement('div');
+      seminarPanel.className = 'seminar-box';
+      seminarPanel.id = 'seminarBox';
+      seminarPanel.hidden = true;
+    }
     row.appendChild(b);
     row.appendChild(noteRow);
+    if (i === MEETING_IDX && seminarPanel) row.appendChild(seminarPanel);
     row.appendChild(chipRow);
+    if (i === 2){
+      mediaPanel = document.createElement('div');
+      mediaPanel.className = 'media-panel';
+      mediaPanel.id = 'mediaPanel';
+      mediaPanel.innerHTML =
+        '<div class="media-bar">' +
+          '<div class="media-groups" role="group" aria-label="음원 길이 선택">' +
+            '<button type="button" class="mg on" data-g="short" aria-pressed="true">30분 이내</button>' +
+            '<button type="button" class="mg" data-g="long" aria-pressed="false">1시간 전후</button>' +
+          '</div>' +
+          '<span class="media-count" id="mediaCount">오늘 0편</span>' +
+        '</div>' +
+        '<div id="mediaCard"></div>' +
+        '<div id="mediaList"></div>';
+      var mgBtns = mediaPanel.querySelectorAll('.mg');
+      for (var mb = 0; mb < mgBtns.length; mb++){
+        mgBtns[mb].addEventListener('click', function(){
+          setMediaGroup(this.getAttribute('data-g'));
+        });
+      }
+      row.appendChild(mediaPanel);
+    }
     boardEl.appendChild(row);
     noteInputs.push(inp);
     renderChips(i);
@@ -1468,6 +1948,516 @@
     $('celebrate').classList.add('show');
   }
 
+  /* ---------- 음원 추천 · 시청 기록 (10코어 3번 '음원 듣기') ---------- */
+  function escHtml(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function emptyDayMedia(){
+    return { group: 'short', rec: null, editing: null, lastRecId: null, cycled: false, watched: [] };
+  }
+  function readDayMedia(d){
+    var base = emptyDayMedia();
+    var raw = safeGet(MEDIA_PREFIX + d);
+    if (!raw) return base;
+    try {
+      var o = JSON.parse(raw) || {};
+      base.group = (o.group === 'long') ? 'long' : 'short';
+      base.rec = (o.rec && o.rec.id && MEDIA_BY_ID[o.rec.id]) ? { id: o.rec.id } : null;
+      base.editing = typeof o.editing === 'string' ? o.editing : null;
+      base.lastRecId = typeof o.lastRecId === 'string' ? o.lastRecId : null;
+      base.cycled = !!o.cycled;
+      base.watched = [];
+      if (Array.isArray(o.watched)){
+        for (var i = 0; i < o.watched.length; i++){
+          var w = o.watched[i];
+          if (!w || !w.id) continue;
+          var v = MEDIA_BY_ID[w.id];
+          base.watched.push({
+            id: w.id,
+            title: String(w.title || (v ? v.title : '')),
+            channel: String(w.channel || (v ? v.channel : '')),
+            duration: String(w.duration || (v ? v.duration : '')),
+            seconds: Number(w.seconds || (v ? v.seconds : 0)) || 0,
+            group: (w.group === 'long') ? 'long' : 'short',
+            summary: typeof w.summary === 'string' ? w.summary : '',
+            insight: typeof w.insight === 'string' ? w.insight : '',
+            watchedAt: String(w.watchedAt || '')
+          });
+        }
+      }
+      var hasEditing = false;
+      if (base.editing){
+        for (var e = 0; e < base.watched.length; e++){
+          if (base.watched[e].id === base.editing) hasEditing = true;
+        }
+      }
+      if (!hasEditing) base.editing = null;
+      return base;
+    } catch (err) { return base; }
+  }
+  function saveDayMedia(d, m){
+    safeSet(MEDIA_PREFIX + d, JSON.stringify(m));
+  }
+  function watchedAllIds(){
+    var set = {};
+    try {
+      for (var k = 0; k < localStorage.length; k++){
+        var key = localStorage.key(k) || '';
+        if (key.indexOf(MEDIA_PREFIX) !== 0) continue;
+        var dateKey = key.slice(MEDIA_PREFIX.length);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) continue;
+        var raw = safeGet(key);
+        if (!raw) continue;
+        try {
+          var o = JSON.parse(raw);
+          if (o && Array.isArray(o.watched)){
+            for (var j = 0; j < o.watched.length; j++){
+              if (o.watched[j] && o.watched[j].id) set[o.watched[j].id] = 1;
+            }
+          }
+        } catch (err2) {}
+      }
+    } catch (err) {}
+    return set;
+  }
+  function pickMedia(group, excludeId){
+    var pool = [], i;
+    for (i = 0; i < MEDIA_VIDEOS.length; i++){
+      if (MEDIA_VIDEOS[i].group === group) pool.push(MEDIA_VIDEOS[i]);
+    }
+    if (!pool.length) return null;
+    var seen = watchedAllIds();
+    var fresh = [];
+    for (i = 0; i < pool.length; i++){
+      var v = pool[i];
+      if (seen[v.id]) continue;
+      if (excludeId && v.id === excludeId) continue;
+      fresh.push(v);
+    }
+    var cycled = false;
+    if (!fresh.length){
+      cycled = true;
+      for (i = 0; i < pool.length; i++){
+        if (!excludeId || pool[i].id !== excludeId) fresh.push(pool[i]);
+      }
+      if (!fresh.length) fresh = pool.slice();
+    }
+    var pick = fresh[Math.floor(Math.random() * fresh.length)];
+    return { video: pick, cycled: cycled };
+  }
+  function recommendMedia(group){
+    if (!dayMedia) dayMedia = readDayMedia(sel);
+    var curId = (dayMedia.rec && dayMedia.rec.id) || dayMedia.lastRecId || null;
+    var res = pickMedia(group, curId);
+    if (!res || !res.video){ showToast('추천할 영상을 찾지 못했어요.'); return; }
+    dayMedia.group = group;
+    dayMedia.rec = { id: res.video.id };
+    dayMedia.editing = null;
+    dayMedia.lastRecId = res.video.id;
+    dayMedia.cycled = !!res.cycled;
+    saveDayMedia(sel, dayMedia);
+    renderMedia();
+    if (res.cycled) showToast('이 길이의 영상을 모두 보셨어요. 처음부터 다시 추천할게요.');
+  }
+  function setMediaGroup(g){
+    if (!dayMedia) dayMedia = readDayMedia(sel);
+    if (g !== 'long') g = 'short';
+    dayMedia.group = g;
+    saveDayMedia(sel, dayMedia);
+    if (dayMedia.rec && !dayMedia.editing){
+      recommendMedia(g);
+    } else {
+      renderMedia();
+    }
+  }
+  function watchedTitlesOf(m){
+    var out = [];
+    if (!m || !m.watched) return out;
+    for (var i = 0; i < m.watched.length; i++) out.push(m.watched[i].title);
+    return out;
+  }
+  function normTitleText(s){
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim().toLowerCase();
+  }
+  function mergeTitles(base, titles){
+    var out = String(base == null ? '' : base).trim();
+    var hay = normTitleText(out);
+    for (var i = 0; i < titles.length; i++){
+      var t = String(titles[i] == null ? '' : titles[i]).replace(/\s+/g, ' ').trim();
+      if (!t) continue;
+      var nt = normTitleText(t);
+      if (hay.indexOf(nt) !== -1) continue;
+      out = out ? (out + ' / ' + t) : t;
+      hay = normTitleText(out);
+    }
+    return out;
+  }
+  function ensureMusicDoneWithTitles(){
+    if (!dayMedia || !dayMedia.watched.length) return false;
+    var titles = watchedTitlesOf(dayMedia);
+    if (noteTimers[2]){ clearTimeout(noteTimers[2]); delete noteTimers[2]; }
+    var curNote = noteInputs[2] ? noteInputs[2].value : ((cur.notes && cur.notes[2]) || '');
+    var merged = mergeTitles(curNote, titles);
+    if (!cur.notes) cur.notes = {};
+    cur.notes[2] = merged;
+    var doneSet = {};
+    for (var i = 0; i < cur.done.length; i++) doneSet[cur.done[i]] = 1;
+    var wasDone = !!doneSet[2];
+    doneSet[2] = 1;
+    var done = Object.keys(doneSet).map(Number).sort(function(a, b){ return a - b; });
+    cur = { done: done, notes: cur.notes, memo: cur.memo || '' };
+    writeDay(sel, cur);
+    if (noteInputs[2]){
+      if (noteInputs[2].value !== merged){ noteInputs[2].value = merged; bumpEl(noteInputs[2], 'pulse', 650); }
+      syncChipStates(2);
+    }
+    return !wasDone;
+  }
+  function flushMediaDraft(){
+    if (mediaDraftTimer){ clearTimeout(mediaDraftTimer); mediaDraftTimer = null; }
+    if (!dayMedia || !dayMedia.editing) return;
+    var sEl = document.getElementById('mediaSummary');
+    var iEl = document.getElementById('mediaInsight');
+    if (!sEl && !iEl) return;
+    for (var i = 0; i < dayMedia.watched.length; i++){
+      if (dayMedia.watched[i].id === dayMedia.editing){
+        if (sEl) dayMedia.watched[i].summary = sEl.value;
+        if (iEl) dayMedia.watched[i].insight = iEl.value;
+        break;
+      }
+    }
+    saveDayMedia(sel, dayMedia);
+  }
+  function onMediaInput(){
+    if (!dayMedia || !dayMedia.editing) return;
+    var sEl = document.getElementById('mediaSummary');
+    var iEl = document.getElementById('mediaInsight');
+    for (var i = 0; i < dayMedia.watched.length; i++){
+      if (dayMedia.watched[i].id === dayMedia.editing){
+        if (sEl) dayMedia.watched[i].summary = sEl.value;
+        if (iEl) dayMedia.watched[i].insight = iEl.value;
+        break;
+      }
+    }
+    var d = sel, m = dayMedia;
+    if (mediaDraftTimer) clearTimeout(mediaDraftTimer);
+    mediaDraftTimer = setTimeout(function(){
+      mediaDraftTimer = null;
+      saveDayMedia(d, m);
+    }, 350);
+  }
+  function completeMedia(){
+    if (!dayMedia || !dayMedia.rec) return;
+    var v = MEDIA_BY_ID[dayMedia.rec.id];
+    if (!v) return;
+    flushMediaDraft();
+    var exists = false;
+    for (var i = 0; i < dayMedia.watched.length; i++){
+      if (dayMedia.watched[i].id === v.id) exists = true;
+    }
+    if (!exists){
+      dayMedia.watched.push({
+        id: v.id, title: v.title, channel: v.channel, duration: v.duration,
+        seconds: v.seconds, group: v.group, summary: '', insight: '',
+        watchedAt: new Date().toISOString()
+      });
+    }
+    dayMedia.rec = null;
+    dayMedia.lastRecId = v.id;
+    dayMedia.editing = v.id;
+    dayMedia.cycled = false;
+    saveDayMedia(sel, dayMedia);
+    var wasFull = cur.done.length === 10;
+    var newlyChecked = ensureMusicDoneWithTitles();
+    renderAll(2);
+    if (newlyChecked){
+      thunk();
+      if (cur.done.length === 10 && !wasFull) fullChime();
+    }
+    showToast(exists ? '이미 오늘 기록한 영상이에요. 요약을 이어서 적어 보세요.' : '시청 완료! 요약과 느낀 점을 적어 보세요.');
+  }
+  function saveMediaRecord(){
+    if (!dayMedia || !dayMedia.editing) return;
+    var sEl = document.getElementById('mediaSummary');
+    var iEl = document.getElementById('mediaInsight');
+    for (var i = 0; i < dayMedia.watched.length; i++){
+      if (dayMedia.watched[i].id === dayMedia.editing){
+        if (sEl) dayMedia.watched[i].summary = sEl.value;
+        if (iEl) dayMedia.watched[i].insight = iEl.value;
+        break;
+      }
+    }
+    if (mediaDraftTimer){ clearTimeout(mediaDraftTimer); mediaDraftTimer = null; }
+    saveDayMedia(sel, dayMedia);
+    renderMedia();
+    showToast('요약과 느낀 점을 저장했어요.');
+  }
+  function editWatched(id){
+    if (!dayMedia) return;
+    flushMediaDraft();
+    var found = false;
+    for (var i = 0; i < dayMedia.watched.length; i++){
+      if (dayMedia.watched[i].id === id) found = true;
+    }
+    if (!found) return;
+    dayMedia.editing = id;
+    dayMedia.rec = null;
+    dayMedia.cycled = false;
+    saveDayMedia(sel, dayMedia);
+    renderMedia();
+    if (mediaPanel && mediaPanel.scrollIntoView) mediaPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function renderMediaList(){
+    var listEl = document.getElementById('mediaList');
+    if (!listEl) return;
+    var w = (dayMedia && dayMedia.watched) ? dayMedia.watched : [];
+    if (!w.length){ listEl.innerHTML = ''; return; }
+    var html = '<div class="media-list-h">오늘 들은 음원 <b>' + w.length + '</b>편</div>';
+    for (var i = 0; i < w.length; i++){
+      var it = w[i];
+      var active = dayMedia.editing === it.id;
+      html += '<div class="media-li' + (active ? ' active' : '') + '">' +
+        '<div class="media-li-top">' +
+          '<p class="media-li-title">' + escHtml(it.title) + '</p>' +
+          '<div class="media-li-btns">' +
+            '<button type="button" class="media-edit" data-id="' + escHtml(it.id) + '" aria-label="요약과 느낀 점 수정">✏️</button>' +
+            '<button type="button" class="media-del" data-id="' + escHtml(it.id) + '" aria-label="시청 완료 기록 삭제 · ' + escHtml(it.title) + '">삭제</button>' +
+          '</div>' +
+        '</div>' +
+        '<p class="media-li-meta">' + escHtml(it.channel) + ' · ' + escHtml(it.duration) + '</p>' +
+        (it.summary ? '<p class="media-li-line"><b>요약</b>' + escHtml(it.summary) + '</p>' : '') +
+        (it.insight ? '<p class="media-li-line"><b>느낀 점</b>' + escHtml(it.insight) + '</p>' : '') +
+      '</div>';
+    }
+    listEl.innerHTML = html;
+    var btns = listEl.querySelectorAll('.media-edit');
+    for (var k = 0; k < btns.length; k++){
+      btns[k].addEventListener('click', function(){ editWatched(this.getAttribute('data-id')); });
+    }
+    var delBtns = listEl.querySelectorAll('.media-del');
+    for (var d2 = 0; d2 < delBtns.length; d2++){
+      delBtns[d2].addEventListener('click', function(){ removeWatched(this.getAttribute('data-id')); });
+    }
+  }
+
+  var undoWatched = null;
+  var undoWatchedTimer = null;
+  function shortMediaTitle(s){
+    s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    return s.length > 18 ? s.slice(0, 17) + '…' : s;
+  }
+  function removeTitleFromNote(note, title){
+    var out = String(note == null ? '' : note);
+    var t = String(title == null ? '' : title).replace(/\s+/g, ' ').trim();
+    if (!t) return out;
+    var idx = out.indexOf(t);
+    var found = t;
+    if (idx === -1){
+      var pat = t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+      var m = out.match(new RegExp(pat, 'i'));
+      if (!m) return out;
+      idx = m.index;
+      found = m[0];
+    }
+    var before = out.slice(0, idx);
+    var after = out.slice(idx + found.length);
+    var sepAfter = after.match(/^\s*(?:\/|\r?\n)\s*/);
+    var sepBefore = before.match(/\s*(?:\/|\r?\n)\s*$/);
+    if (sepBefore){ before = before.slice(0, before.length - sepBefore[0].length); }
+    else if (sepAfter){ after = after.slice(sepAfter[0].length); }
+    return (before + after).replace(/^\s+/, '').replace(/\s+$/, '');
+  }
+  function removeWatched(id){
+    if (!dayMedia) return;
+    flushAllNotes();
+    flushMemo();
+    flushMediaDraft();
+    var idx = -1;
+    for (var i = 0; i < dayMedia.watched.length; i++){
+      if (dayMedia.watched[i].id === id){ idx = i; break; }
+    }
+    if (idx < 0) return;
+    var item = dayMedia.watched[idx];
+    var wasEditing = (dayMedia.editing === id);
+    var prevLastRecId = dayMedia.lastRecId;
+
+    dayMedia.watched.splice(idx, 1);
+    if (wasEditing) dayMedia.editing = null;
+    if (dayMedia.lastRecId === id) dayMedia.lastRecId = null;
+    if (dayMedia.rec && dayMedia.rec.id === id) dayMedia.rec = null;
+    dayMedia.cycled = false;
+    saveDayMedia(sel, dayMedia);
+
+    if (noteTimers[2]){ clearTimeout(noteTimers[2]); delete noteTimers[2]; }
+    var prevNote = noteInputs[2] ? noteInputs[2].value : ((cur.notes && cur.notes[2]) || '');
+    var newNote = removeTitleFromNote(prevNote, item.title);
+    var removedFromNote = (newNote !== prevNote);
+    if (!cur.notes) cur.notes = {};
+    if (newNote) cur.notes[2] = newNote; else delete cur.notes[2];
+    if (noteInputs[2]){
+      if (noteInputs[2].value !== newNote) noteInputs[2].value = newNote;
+      syncChipStates(2);
+    }
+
+    var unchecked = false;
+    if (dayMedia.watched.length === 0 && !newNote && cur.done.indexOf(2) !== -1){
+      cur.done = cur.done.filter(function(n){ return n !== 2; });
+      unchecked = true;
+    }
+    writeDay(sel, cur);
+
+    undoWatched = {
+      date: sel, idx: idx, item: item, title: item.title,
+      removedFromNote: removedFromNote, unchecked: unchecked,
+      wasEditing: wasEditing, prevLastRecId: prevLastRecId
+    };
+    if (undoWatchedTimer) clearTimeout(undoWatchedTimer);
+    undoWatchedTimer = setTimeout(function(){
+      undoWatchedTimer = null;
+      undoWatched = null;
+    }, 7000);
+
+    renderAll(-1);
+    showToast('‘' + shortMediaTitle(item.title) + '’ 시청 기록을 삭제했어요.', {
+      undo: undoRemoveWatched,
+      undoLabel: '↩ 되돌리기',
+      ms: 7000
+    });
+  }
+  function undoRemoveWatched(){
+    var u = undoWatched;
+    if (!u) return;
+    undoWatched = null;
+    if (undoWatchedTimer){ clearTimeout(undoWatchedTimer); undoWatchedTimer = null; }
+    var d = u.date;
+    var isCur = (d === sel);
+    var m = readDayMedia(d);
+    var exists = false;
+    for (var i = 0; i < m.watched.length; i++) if (m.watched[i].id === u.item.id) exists = true;
+    if (!exists){
+      var at = Math.max(0, Math.min(u.idx, m.watched.length));
+      m.watched.splice(at, 0, u.item);
+    }
+    if (u.wasEditing && !m.editing) m.editing = u.item.id;
+    if (!m.lastRecId) m.lastRecId = u.prevLastRecId || u.item.id;
+    saveDayMedia(d, m);
+    if (isCur) dayMedia = m;
+
+    var day = isCur ? cur : readDay(d);
+    if (isCur && noteTimers[2]){ clearTimeout(noteTimers[2]); delete noteTimers[2]; }
+    var baseNote = (isCur && noteInputs[2]) ? noteInputs[2].value : ((day.notes && day.notes[2]) || '');
+    var merged = mergeTitles(baseNote, [u.title]);
+    if (!day.notes) day.notes = {};
+    if (merged) day.notes[2] = merged; else delete day.notes[2];
+    if (u.unchecked){
+      var set = {};
+      for (var k = 0; k < day.done.length; k++) set[day.done[k]] = 1;
+      set[2] = 1;
+      day.done = Object.keys(set).map(Number).sort(function(a, b){ return a - b; });
+    }
+    writeDay(d, day);
+    if (isCur){
+      cur = day;
+      if (noteInputs[2] && noteInputs[2].value !== merged){
+        noteInputs[2].value = merged;
+        bumpEl(noteInputs[2], 'pulse', 650);
+      }
+      syncChipStates(2);
+      renderAll(-1);
+    }
+    showToast('‘' + shortMediaTitle(u.title) + '’ 시청 기록을 되돌렸어요.');
+  }
+  function renderMedia(){
+    if (!mediaPanel) return;
+    if (!dayMedia) dayMedia = readDayMedia(sel);
+    var gBtns = mediaPanel.querySelectorAll('.mg');
+    for (var gb = 0; gb < gBtns.length; gb++){
+      var gval = gBtns[gb].getAttribute('data-g');
+      var on = (gval === 'long') ? (dayMedia.group === 'long') : (dayMedia.group !== 'long');
+      gBtns[gb].classList.toggle('on', on);
+      gBtns[gb].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var cntEl = document.getElementById('mediaCount');
+    if (cntEl) cntEl.textContent = '오늘 ' + (dayMedia.watched ? dayMedia.watched.length : 0) + '편';
+
+    var cardEl = document.getElementById('mediaCard');
+    if (cardEl){
+      var html = '';
+      if (dayMedia.editing){
+        var wItem = null;
+        for (var i = 0; i < dayMedia.watched.length; i++){
+          if (dayMedia.watched[i].id === dayMedia.editing) wItem = dayMedia.watched[i];
+        }
+        if (wItem){
+          html =
+            '<div class="media-rec done">' +
+              '<div class="media-meta">' +
+                '<span class="media-badge done">✅ 시청 완료</span>' +
+                '<span class="media-time">' + escHtml(MEDIA_GROUP_LABEL[wItem.group] || '') + ' · ' + escHtml(wItem.duration) + '</span>' +
+              '</div>' +
+              '<p class="media-title">' + escHtml(wItem.title) + '</p>' +
+              '<p class="media-ch">' + escHtml(wItem.channel) + ' · <a class="media-inline" href="https://www.youtube.com/watch?v=' + encodeURIComponent(wItem.id) + '" target="_blank" rel="noopener">▶ 다시 보기</a></p>' +
+              '<label class="media-field"><span>간단 요약</span>' +
+                '<textarea id="mediaSummary" rows="2" maxlength="400" placeholder="영상의 핵심을 2~3줄로 정리해 보세요">' + escHtml(wItem.summary) + '</textarea></label>' +
+              '<label class="media-field"><span>내가 느낀 점</span>' +
+                '<textarea id="mediaInsight" rows="2" maxlength="400" placeholder="오늘 나에게 닿은 점, 실천할 한 가지">' + escHtml(wItem.insight) + '</textarea></label>' +
+              '<div class="media-actions">' +
+                '<button type="button" class="media-btn done" id="mediaSave">💾 기록 저장</button>' +
+                '<button type="button" class="media-btn" id="mediaOther">🔄 다른 영상 추천</button>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+      if (!html && dayMedia.rec){
+        var v = MEDIA_BY_ID[dayMedia.rec.id];
+        if (v){
+          html =
+            '<div class="media-rec">' +
+              (dayMedia.cycled ? '<p class="media-cycle">이 길이의 영상을 모두 보셨어요 · 처음부터 다시 순환해요</p>' : '') +
+              '<div class="media-meta">' +
+                '<span class="media-badge">🎧 ' + escHtml(MEDIA_GROUP_LABEL[v.group] || '') + '</span>' +
+                '<span class="media-time">' + escHtml(v.duration) + '</span>' +
+              '</div>' +
+              '<p class="media-title">' + escHtml(v.title) + '</p>' +
+              '<p class="media-ch">' + escHtml(v.channel) + '</p>' +
+              '<div class="media-actions">' +
+                '<button type="button" class="media-btn" id="mediaOther">🔄 다른 영상</button>' +
+                '<a class="media-btn go" id="mediaGo" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v.id) + '">▶ 유튜브 보기</a>' +
+                '<button type="button" class="media-btn done wide" id="mediaDone">✅ 시청 완료</button>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+      if (!html){
+        html =
+          '<div class="media-idle">' +
+            '<button type="button" class="media-pick" id="mediaPick">🎧 음원 추천</button>' +
+            '<p class="media-hint">길이를 고르고 누르면 안 본 영상에서 한 편을 골라 드려요.</p>' +
+          '</div>';
+      }
+      cardEl.innerHTML = html;
+
+      var pickBtn = document.getElementById('mediaPick');
+      if (pickBtn) pickBtn.addEventListener('click', function(){ recommendMedia(dayMedia.group); });
+      var otherBtn = document.getElementById('mediaOther');
+      if (otherBtn) otherBtn.addEventListener('click', function(){
+        if (dayMedia.editing) flushMediaDraft();
+        recommendMedia(dayMedia.group);
+      });
+      var doneBtn = document.getElementById('mediaDone');
+      if (doneBtn) doneBtn.addEventListener('click', completeMedia);
+      var saveBtn = document.getElementById('mediaSave');
+      if (saveBtn) saveBtn.addEventListener('click', saveMediaRecord);
+      var sumEl = document.getElementById('mediaSummary');
+      var insEl = document.getElementById('mediaInsight');
+      if (sumEl) sumEl.addEventListener('input', onMediaInput);
+      if (insEl) insEl.addEventListener('input', onMediaInput);
+    }
+    renderMediaList();
+  }
+
   function renderMemo(){
     if (document.activeElement !== memoEl) memoEl.value = cur.memo || '';
   }
@@ -1476,13 +2466,16 @@
     renderHead();
     renderScene(animIdx >= 0);
     renderBoard(typeof animIdx === 'number' ? animIdx : -1);
+    renderSeminars();
     renderMemo();
     renderWeek();
     renderForest();
+    renderMedia();
   }
 
   /* ---------- actions ---------- */
   function toggle(i){
+    if (i === 2) flushMediaDraft();
     var set = {};
     cur.done.forEach(function(n){ set[n] = 1; });
     var wasOn = !!set[i];
@@ -1491,6 +2484,16 @@
 
     var done = Object.keys(set).map(Number).sort(function(a, b){ return a - b; });
     cur = { done: done, notes: cur.notes || {}, memo: cur.memo || '' };
+    if (i === 2 && !wasOn && dayMedia && dayMedia.watched.length > 0){
+      if (noteTimers[2]){ clearTimeout(noteTimers[2]); delete noteTimers[2]; }
+      var curNote2 = (document.activeElement === noteInputs[2]) ? noteInputs[2].value : ((cur.notes && cur.notes[2]) || '');
+      var merged2 = mergeTitles(curNote2, watchedTitlesOf(dayMedia));
+      cur.notes[2] = merged2;
+      if (noteInputs[2] && noteInputs[2].value !== merged2){
+        noteInputs[2].value = merged2;
+        bumpEl(noteInputs[2], 'pulse', 650);
+      }
+    }
     writeDay(sel, cur);
     renderAll(wasOn ? -1 : i);
     if (!wasOn){
@@ -1552,9 +2555,11 @@
     if (d > t) d = t;
     flushAllNotes();
     flushMemo();
+    flushMediaDraft();
     memoDate = null;
     sel = d;
     cur = readDay(d);
+    dayMedia = readDayMedia(d);
     var dt = parseISO(d);
     view = { y: dt.getFullYear(), m: dt.getMonth() };
     lastLv = -1;
@@ -1668,18 +2673,48 @@
       todayCache = t;
       if (sel > t) sel = t;
       cur = readDay(sel);
+      dayMedia = readDayMedia(sel);
       renderAll(-1);
     }
   });
 
   /* ---------- full capture & share ---------- */
   var toastTimer = null;
-  function showToast(txt){
+  var toastUndoFn = null;
+  function hideToastUndo(){
+    toastUndoFn = null;
+    var btn = $('toastUndo');
+    if (btn){ btn.hidden = true; btn.onclick = null; }
+  }
+  function showToast(txt, opt){
     var el = $('toast');
-    el.textContent = txt;
+    var msgEl = $('toastMsg');
+    if (toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+    if (msgEl) msgEl.textContent = txt; else el.textContent = txt;
+    hideToastUndo();
+    if (opt && typeof opt.undo === 'function'){
+      var btn = $('toastUndo');
+      if (btn){
+        toastUndoFn = opt.undo;
+        btn.textContent = opt.undoLabel || '↩ 되돌리기';
+        btn.hidden = false;
+        btn.onclick = function(){
+          var fn = toastUndoFn;
+          if (!fn) return;
+          hideToastUndo();
+          if (toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+          el.classList.remove('show');
+          fn();
+        };
+      }
+    }
     el.classList.add('show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 3200);
+    var ms = (opt && opt.ms) || 3200;
+    toastTimer = setTimeout(function(){
+      toastTimer = null;
+      hideToastUndo();
+      el.classList.remove('show');
+    }, ms);
   }
 
   function wrapLines(ctx, text, maxW){
@@ -1881,6 +2916,7 @@
   function renderSummaryCanvas(){
     flushAllNotes();
     flushMemo();
+    flushMediaDraft();
     var data = readDay(sel);
     var d = parseISO(sel);
     var dateStr = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DOW[d.getDay()] + ')';
@@ -1914,6 +2950,27 @@
     var memoLines = memoText ? wrapLines(measure, memoText, INNER_W - 60) : ['(오늘 적은 감사일기가 없어요)'];
     var memoBoxH = 82 + memoLines.length * 36 + 22;
 
+    /* 오늘 들은 음원 (제목 · 요약 · 느낀 점) */
+    var watchedToday = (readDayMedia(sel).watched || []).slice();
+    var mediaInfos = [];
+    var mediaBoxH = 0;
+    if (watchedToday.length > 0){
+      var MEDIA_TEXT_W = INNER_W - 70;
+      var mediaRowsH = 0;
+      for (var wi = 0; wi < watchedToday.length; wi++){
+        var wv = watchedToday[wi];
+        measure.font = '700 24px ' + fontB;
+        var wtLines = wrapLines(measure, wv.title || '', MEDIA_TEXT_W);
+        measure.font = '400 21px ' + fontB;
+        var wsLines = wv.summary ? wrapLines(measure, '요약  ' + wv.summary, MEDIA_TEXT_W) : [];
+        var wiLines = wv.insight ? wrapLines(measure, '느낀 점  ' + wv.insight, MEDIA_TEXT_W) : [];
+        var wrowH = wtLines.length * 32 + 26 + (wsLines.length ? wsLines.length * 30 + 6 : 0) + (wiLines.length ? wiLines.length * 30 + 6 : 0) + 16;
+        mediaInfos.push({ v: wv, t: wtLines, s: wsLines, i: wiLines, h: wrowH });
+        mediaRowsH += wrowH;
+      }
+      mediaBoxH = 74 + mediaRowsH + 10;
+    }
+
     var pyy = d.getFullYear(), pmm = d.getMonth();
     var fstat = forestStats(pyy, pmm);
     var widths = diamondWidths(fstat.total);
@@ -1921,7 +2978,7 @@
     var HEAD_H = 292;
     var FOREST_H = 300;
     var GAP = 16;
-    var H = 40 + HEAD_H + GAP + FOREST_H + GAP + totalRowsH + 20 + memoBoxH + 46;
+    var H = 40 + HEAD_H + GAP + FOREST_H + GAP + totalRowsH + 20 + (mediaBoxH ? mediaBoxH + GAP : 0) + memoBoxH + 46;
 
     var canvas = document.createElement('canvas');
     canvas.width = W;
@@ -2202,6 +3259,56 @@
       y += info.h + 12;
     }
 
+    /* --- 오늘 들은 음원 --- */
+    if (mediaBoxH > 0){
+      y += GAP;
+      ctx.fillStyle = '#FFFCF2';
+      roundRect(ctx, PAD, y, INNER_W, mediaBoxH, 24);
+      ctx.fill();
+      ctx.strokeStyle = '#E7E1CC';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#2F5B39';
+      ctx.font = '400 28px ' + fontD;
+      ctx.fillText('오늘 들은 음원 · ' + watchedToday.length + '편', PAD + 28, y + 46);
+
+      var my2 = y + 86;
+      for (var mri = 0; mri < mediaInfos.length; mri++){
+        var mi2 = mediaInfos[mri];
+        ctx.fillStyle = '#1F3324';
+        ctx.font = '700 24px ' + fontB;
+        for (var tl = 0; tl < mi2.t.length; tl++){
+          ctx.fillText(mi2.t[tl], PAD + 38, my2);
+          my2 += 32;
+        }
+        ctx.fillStyle = '#6A7A64';
+        ctx.font = '600 19px ' + fontB;
+        ctx.fillText((mi2.v.channel || '') + ' · ' + (mi2.v.duration || ''), PAD + 38, my2 - 4);
+        my2 += 26;
+        if (mi2.s.length > 0){
+          ctx.fillStyle = '#3D5340';
+          ctx.font = '400 21px ' + fontB;
+          for (var sl = 0; sl < mi2.s.length; sl++){
+            ctx.fillText(mi2.s[sl], PAD + 38, my2);
+            my2 += 30;
+          }
+          my2 += 6;
+        }
+        if (mi2.i.length > 0){
+          ctx.fillStyle = '#4C5F45';
+          ctx.font = '400 21px ' + fontB;
+          for (var il2 = 0; il2 < mi2.i.length; il2++){
+            ctx.fillText(mi2.i[il2], PAD + 38, my2);
+            my2 += 30;
+          }
+          my2 += 6;
+        }
+        my2 += 16;
+      }
+      y += mediaBoxH;
+    }
+
     /* --- 감사일기 --- */
     y += 10;
     ctx.fillStyle = '#FFFCF2';
@@ -2260,5 +3367,6 @@
   renderAll(-1);
 })();
 </script>
+
 </body>
 </html>
