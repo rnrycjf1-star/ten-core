@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 검증 하네스 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#dfe3da;font-family:system-ui,sans-serif;font-size:12px;color:#222}
+  .top{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;background:#f5f5f0;border-bottom:1px solid #bbb}
+  .top button{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}
+  .top a{font-size:12px;color:#245}
+  .top a.on{font-weight:700;text-decoration:underline}
+  .stage{display:flex;justify-content:center;padding:10px 0 20px}
+  iframe{width:390px;height:844px;border:2px solid #567;background:#fff;display:block}
+  #status{max-width:780px;margin:0 auto;padding:0 8px 18px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.45;color:#153}
+</style>
+</head>
+<body>
+<div class="top" id="nav"></div>
+<div class="stage"><iframe id="f" title="390px iframe"></iframe></div>
+<pre id="status">loading…</pre>
+<script>
+var q = new URLSearchParams(location.search);
+var srcKey = q.get('src') || 'app';
+var mode = q.get('mode') || 'normal';
+var srcUrl = srcKey === 'kakao' ? '' : (srcKey === 'personal' ? 'personal-src.txt' : 'app-src.txt');
+var NAV = [
+  ['app','normal','app·normal'], ['app','kakao','app·kakao'],
+  ['app','share-ok','app·share-ok'], ['app','share-abort','app·share-abort'], ['app','share-fail','app·share-fail'],
+  ['personal','normal','personal·normal'], ['personal','kakao','personal·kakao']
+];
+var nav = document.getElementById('nav');
+NAV.forEach(function(it){
+  var a = document.createElement('a');
+  a.href = 'phone.html?src=' + it[0] + '&mode=' + it[1] + '&t=' + Date.now();
+  a.textContent = it[2];
+  if (it[0] === srcKey && it[1] === mode) a.className = 'on';
+  nav.appendChild(a);
+});
+var b1 = document.createElement('button'); b1.type='button'; b1.id='btnClickShare'; b1.textContent='📸 #btnShareImg 클릭'; nav.appendChild(b1);
+var b2 = document.createElement('button'); b2.type='button'; b2.id='btnPreview'; b2.textContent='👀 #btnPreviewImg 클릭'; nav.appendChild(b2);
+var b3 = document.createElement('button'); b3.type='button'; b3.id='btnClose'; b3.textContent='닫기'; nav.appendChild(b3);
+
+var f = document.getElementById('f');
+var UAS = {
+  normal: 'Mozilla/5.0 (Linux; Android 13; SM-S918N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.6099.230 Mobile Safari/537.36',
+  kakao: 'Mozilla/5.0 (Linux; Android 13; SM-S918N Build/TP1A.220624.014; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.230 Mobile Safari/537.36 KAKAOTALK 10.4.5'
+};
+var ua = UAS[mode === 'kakao' ? 'kakao' : 'normal'];
+var MODE_JSON = JSON.stringify(mode);
+var UA_JSON = JSON.stringify(ua);
+var INJECT = '<script>(function(){' +
+  'var MODE=' + MODE_JSON + ';var UA=' + UA_JSON + ';' +
+  'try{Object.defineProperty(navigator,"userAgent",{get:function(){return UA;},configurable:true});}catch(e){}' +
+  'window.__testErrors=[];' +
+  'window.addEventListener("error",function(e){window.__testErrors.push("error: "+(e.message||e));});' +
+  'window.addEventListener("unhandledrejection",function(e){var r=e.reason;window.__testErrors.push("unhandledrejection: "+(r&&r.name?r.name+": "+r.message:String(r)));});' +
+  'window.__anchorClicks=[];var origClick=HTMLAnchorElement.prototype.click;' +
+  'HTMLAnchorElement.prototype.click=function(){window.__anchorClicks.push({tag:this.tagName,href:String(this.getAttribute("href")||""),download:this.getAttribute("download")});if(this.hasAttribute("download")){return;}return origClick.apply(this,arguments);};' +
+  'window.__shareCalls=[];window.__canShareCalled=false;' +
+  'var shareStub=function(data){window.__shareCalls.push({title:data&&data.title,files:((data&&data.files)||[]).map(function(x){return {name:x.name,type:x.type,size:x.size};})});' +
+    'if(MODE==="kakao")return Promise.resolve();' +
+    'if(MODE==="share-abort")return Promise.reject({name:"AbortError",message:"user canceled"});' +
+    'if(MODE==="share-fail")return Promise.reject({name:"NotAllowedError",message:"blocked"});' +
+    'return Promise.resolve();};' +
+  'var canShareStub=function(data){window.__canShareCalled=true;return !!(data&&data.files&&data.files.length);};' +
+  'if(MODE==="missing-share"||MODE==="normal"){' +
+    'try{Object.defineProperty(navigator,"share",{value:undefined,configurable:true});}catch(e){}' +
+    'try{Object.defineProperty(navigator,"canShare",{value:undefined,configurable:true});}catch(e){}' +
+  '}else{' +
+    'try{Object.defineProperty(navigator,"share",{value:shareStub,configurable:true});}catch(e){}' +
+    'try{Object.defineProperty(navigator,"canShare",{value:canShareStub,configurable:true});}catch(e){}' +
+  '}' +
+'})();<\/script>';
+
+fetch(srcUrl + '?t=' + Date.now()).then(function(r){ return r.text(); }).then(function(html){
+  var out = html.replace('<head>', '<head>' + INJECT);
+  f.srcdoc = out;
+}).catch(function(e){ document.getElementById('status').textContent = 'fetch error: ' + e; });
+
+function w(){ try { return f.contentWindow; } catch(e){ return null; } }
+b1.addEventListener('click', function(){ var c=w(); if(c && c.document) c.document.getElementById('btnShareImg').click(); });
+b2.addEventListener('click', function(){ var c=w(); if(c && c.document) c.document.getElementById('btnPreviewImg').click(); });
+b3.addEventListener('click', function(){ var c=w(); if(c && c.document) c.document.getElementById('btnClosePreview').click(); });
+
+function refreshStatus(){
+  var c = w();
+  if (!c || !c.document || !c.document.body){ document.getElementById('status').textContent='iframe loading…'; return; }
+  try {
+    var d = c.document;
+    var pb = d.getElementById('previewBox');
+    var pi = d.getElementById('previewImg');
+    var ph = d.getElementById('previewHint');
+    var phs = d.getElementById('previewHintSub');
+    var toast = d.getElementById('toast');
+    var tm = d.getElementById('toastMsg');
+    var rect = function(el){ if(!el) return null; var r=el.getBoundingClientRect(); return {top:Math.round(r.top),bottom:Math.round(r.bottom),left:Math.round(r.left),right:Math.round(r.right),w:Math.round(r.width),h:Math.round(r.height)}; };
+    var out = {
+      src: srcUrl, mode: mode,
+      innerWidth: c.innerWidth, innerHeight: c.innerHeight,
+      scrollWidth: d.documentElement.scrollWidth, clientWidth: d.documentElement.clientWidth,
+      ua: c.navigator.userAgent,
+      errors: c.__testErrors ? c.__testErrors.slice() : 'no-hook',
+      anchorClicks: c.__anchorClicks ? c.__anchorClicks.slice() : 'no-hook',
+      shareCalls: c.__shareCalls ? c.__shareCalls.slice() : 'no-hook',
+      canShareCalled: c.__canShareCalled,
+      preview: {
+        showClass: pb.classList.contains('show'),
+        display: c.getComputedStyle(pb).display,
+        rect: rect(pb),
+        inViewport: (function(){var r=pb.getBoundingClientRect(); return r.top < c.innerHeight && r.bottom > 0; })(),
+        imgSrcPrefix: pi.src.slice(0, 32),
+        imgDataUrlLen: pi.src.length,
+        imgNaturalWidth: pi.naturalWidth,
+        imgNaturalHeight: pi.naturalHeight,
+        hintVisible: !!(ph && ph.offsetWidth && ph.offsetHeight),
+        hintText: ph ? ph.textContent : null,
+        hintRect: rect(ph),
+        hintStyle: ph ? {fontSize:c.getComputedStyle(ph).fontSize, fontWeight:c.getComputedStyle(ph).fontWeight, color:c.getComputedStyle(ph).color} : null,
+        subHidden: phs ? phs.hidden : null,
+        subDisplay: phs ? c.getComputedStyle(phs).display : null,
+        subText: phs ? phs.textContent : null
+      },
+      toast: {
+        shown: toast.classList.contains('show'),
+        text: tm ? tm.textContent : null
+      },
+      scrollY: Math.round(c.scrollY)
+    };
+    document.getElementById('status').textContent = JSON.stringify(out, null, 1);
+  } catch(e) { document.getElementById('status').textContent = 'status error: ' + e; }
+}
+f.addEventListener('load', function(){ refreshStatus(); });
+setInterval(refreshStatus, 500);
+</script>
+</body>
+</html>
