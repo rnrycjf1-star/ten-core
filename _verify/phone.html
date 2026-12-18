@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 검증 하네스 (임시)</title>
+<style>
+  html,body{margin:0;padding:0;background:#dfe3da;font-family:system-ui,sans-serif;font-size:12px;color:#222}
+  .top{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;background:#f5f5f0;border-bottom:1px solid #bbb}
+  .top button{font-size:12px;padding:6px 10px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer}
+  .top a{font-size:12px;color:#245}
+  .stage{display:flex;justify-content:center;padding:10px 0 20px}
+  iframe{width:390px;height:844px;border:2px solid #567;background:#fff;display:block}
+  #status{max-width:780px;margin:0 auto;padding:0 8px 14px;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:11px;line-height:1.45;color:#153}
+</style>
+</head>
+<body>
+<div class="top">
+  <button type="button" id="btnReload">↻ 새로고침</button>
+  <button type="button" id="btnClear">🧹 테스트 localStorage 비우기 + 새로고침</button>
+  <button type="button" id="btnSkMa">📌 요약 없는 영상(SkMaZ6wTO8o) 세팅</button>
+  <button type="button" id="btnBottom">⬇ 하단(푸터)으로 스크롤</button>
+  <a id="linkApp" href="phone.html">app.html(계측 사본)</a>
+  <a id="linkLive" href="phone.html?live=1">../index.html(배포본)</a>
+</div>
+<div class="stage"><iframe id="f" title="390px iframe"></iframe></div>
+<div id="status">loading…</div>
+<script>
+var q = new URLSearchParams(location.search);
+var live = q.get('live') === '1';
+var f = document.getElementById('f');
+f.src = live ? ('../index.html?v=135ebe8' + (q.get('nocache') ? '' : '')) : 'app.html';
+document.getElementById('linkApp').style.fontWeight = live ? '400' : '700';
+document.getElementById('linkLive').style.fontWeight = live ? '700' : '400';
+
+function w(){ try { return f.contentWindow; } catch(e){ return null; } }
+document.getElementById('btnReload').addEventListener('click', function(){ var c=w(); if(c) c.location.reload(); });
+document.getElementById('btnClear').addEventListener('click', function(){ var c=w(); if(!c) return; try{ c.localStorage.clear(); }catch(e){} c.location.reload(); });
+document.getElementById('btnBottom').addEventListener('click', function(){ var c=w(); if(!c) return; c.scrollTo(0, c.document.documentElement.scrollHeight); });
+document.getElementById('btnSkMa').addEventListener('click', function(){
+  var c=w(); if(!c) return;
+  var d=new Date();
+  var iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  var key='ten_core_media_'+iso, cur={};
+  try{ cur=JSON.parse(c.localStorage.getItem(key)||'{}')||{}; }catch(e){}
+  cur.group='long'; cur.rec={id:'SkMaZ6wTO8o'}; cur.editing=null; cur.lastRecId='SkMaZ6wTO8o'; cur.cycled=false;
+  if(!Array.isArray(cur.watched)) cur.watched=[];
+  c.localStorage.setItem(key, JSON.stringify(cur));
+  c.location.reload();
+});
+
+function refreshStatus(){
+  var c=w();
+  if(!c || !c.document || !c.document.body){ document.getElementById('status').textContent='iframe loading…'; return; }
+  try{
+    var d=c.document;
+    var footer=d.querySelector('.credit');
+    var out = {
+      target: live ? 'live ../index.html' : 'instrumented app.html',
+      innerWidth: c.innerWidth, innerHeight: c.innerHeight,
+      scrollWidth: d.documentElement.scrollWidth, clientWidth: d.documentElement.clientWidth,
+      scrollHeight: d.document.documentElement ? d.documentElement.scrollHeight : d.document.scrollingElement.scrollHeight,
+      errors: (c.__testErrors ? c.__testErrors.slice() : 'no-hook')
+    };
+    if(footer){
+      var fr=footer.getBoundingClientRect();
+      var m=footer.querySelector('.credit-main').getBoundingClientRect();
+      var s=footer.querySelector('.credit-sub').getBoundingClientRect();
+      var fcs=c.getComputedStyle(footer);
+      out.footer={
+        text: footer.innerText.replace(/\n/g,' | '),
+        rect:{top:Math.round(fr.top+c.scrollY),bottom:Math.round(fr.bottom+c.scrollY),left:Math.round(fr.left),right:Math.round(fr.right),h:Math.round(fr.height)},
+        main:{top:Math.round(m.top),bottom:Math.round(m.bottom),left:Math.round(m.left),right:Math.round(m.right),w:Math.round(m.width),h:Math.round(m.height)},
+        sub:{top:Math.round(s.top),bottom:Math.round(s.bottom),left:Math.round(s.left),right:Math.round(s.right),w:Math.round(s.width),h:Math.round(s.height)},
+        overlap: m.bottom > s.top,
+        clippedX: (m.left<0||m.right>c.innerWidth||s.left<0||s.right>c.innerWidth),
+        color:fcs.color, mainFont:c.getComputedStyle(footer.querySelector('.credit-main')).fontSize, subFont:c.getComputedStyle(footer.querySelector('.credit-sub')).fontSize,
+        gapToDocBottom:(d.documentElement.scrollHeight - (fr.bottom + c.scrollY))
+      };
+    }
+    var ta=d.getElementById('mediaSummary');
+    out.media={ hasSummaryBox: !!ta, summaryLen: ta ? ta.value.length : null, summaryHead: ta ? ta.value.slice(0,60) : null, insight: d.getElementById('mediaInsight') ? d.getElementById('mediaInsight').value : null, title: d.querySelector('.media-title') ? d.querySelector('.media-title').textContent : null };
+    document.getElementById('status').textContent = JSON.stringify(out, null, 1);
+  }catch(e){ document.getElementById('status').textContent = 'status error: '+e; }
+}
+f.addEventListener('load', function(){ refreshStatus(); });
+setInterval(refreshStatus, 1200);
+</script>
+</body>
+</html>
