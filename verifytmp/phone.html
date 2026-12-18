@@ -30,7 +30,7 @@
 var q = new URLSearchParams(location.search);
 var live = q.get('live') === '1';
 var personal = q.get('personal') === '1';
-var targetName = personal ? 'personal.html' : (live ? '../index.html?v=135ebe8' : 'app.html');
+var targetName = personal ? ('personal.html?t=' + Date.now()) : (live ? ('../index.html?t=' + Date.now()) : ('app.html?t=' + Date.now()));
 var f = document.getElementById('f');
 f.src = targetName;
 document.getElementById('linkApp').style.fontWeight = (!live && !personal) ? '700' : '400';
