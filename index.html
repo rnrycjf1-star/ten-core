@@ -1255,6 +1255,7 @@
     var nv = base ? (base + ', ' + label) : label;
     if (noteTimers[i]){ clearTimeout(noteTimers[i]); delete noteTimers[i]; }
     inp.value = nv;
+    notePrevVals[i] = nv;
     if (!cur.notes) cur.notes = {};
     cur.notes[i] = nv;
     var set = {};
@@ -1275,9 +1276,47 @@
   }
   function setNoteValue(i, nv){
     noteInputs[i].value = nv;
+    notePrevVals[i] = nv;
     saveNote(i, sel);
     syncChipStates(i);
     bumpEl(noteInputs[i], 'pulse', 650);
+    if (nv && nv.trim()) autoCheckFromNote(i);
+  }
+  /* 메모 내용이 새로 생기면(직접 입력 · 자주쓰기 칩) 아직 완료 전인 항목을 자동 완료 처리.
+     입력칸 DOM은 다시 그리지 않고 카드 표시 · 상단 카운트 · 나무 · 달력만 갱신해 포커스와 커서를 지킨다. */
+  function autoCheckFromNote(i){
+    if (cur.done.indexOf(i) !== -1) return false;
+    var inp = noteInputs[i];
+    if (!inp) return false;
+    var val = inp.value || '';
+    if (!val.trim()) return false;
+    var wasFull = cur.done.length === 10;
+    if (!cur.notes) cur.notes = {};
+    cur.notes[i] = val;
+    var done = cur.done.slice();
+    done.push(i);
+    done.sort(function(a, b){ return a - b; });
+    cur = { done: done, notes: cur.notes, memo: cur.memo || '' };
+    writeDay(sel, cur);
+    var full = done.length === 10;
+    var row = boardEl.children[i];
+    if (row){
+      row.classList.add('done');
+      var b = row.querySelector('.core');
+      if (b) b.setAttribute('aria-pressed', 'true');
+    }
+    var hint = $('boardHint');
+    if (hint){
+      if (full) hint.innerHTML = '<span class="seal">🍎 열매 맺음 · 오늘 나무 완성</span>';
+      else hint.textContent = '누를 때마다 나무가 자라요';
+    }
+    renderScene(false);
+    renderWeek();
+    renderForest();
+    if (i === MEETING_IDX) syncSeminarStates();
+    thunk();
+    if (full && !wasFull) fullChime();
+    return true;
   }
   function insertChip(i, label){
     var inp = noteInputs[i];
@@ -1838,6 +1877,7 @@
   var memoDate = null;
   var noteTimers = {};
   var noteInputs = [];
+  var notePrevVals = [];
   var chipRows = [];
   var saveBtns = [];
   var saveBtnTimers = {};
@@ -1867,7 +1907,13 @@
     inp.enterKeyHint = 'done';
     inp.placeholder = it.ph;
     inp.setAttribute('aria-label', it.name + ' 내용');
-    inp.addEventListener('input', function(){ scheduleNote(i); syncChipStates(i); if (i === MEETING_IDX) syncSeminarStates(); });
+    inp.addEventListener('input', function(){
+      var prevVal = notePrevVals[i] || '';
+      var nextVal = inp.value || '';
+      notePrevVals[i] = nextVal;
+      scheduleNote(i); syncChipStates(i); if (i === MEETING_IDX) syncSeminarStates();
+      if (!prevVal.trim() && nextVal.trim()) autoCheckFromNote(i);
+    });
     inp.addEventListener('change', function(){ saveNote(i, sel); inp.placeholder = it.ph; });
     inp.addEventListener('blur', function(){ inp.placeholder = it.ph; saveNote(i, sel); });
 
@@ -1923,6 +1969,7 @@
     }
     boardEl.appendChild(row);
     noteInputs.push(inp);
+    notePrevVals.push('');
     renderChips(i);
   });
 
@@ -1991,6 +2038,7 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
       if (document.activeElement !== inp){
         inp.value = (cur.notes && cur.notes[i]) ? cur.notes[i] : '';
+        notePrevVals[i] = inp.value;
       }
       syncChipStates(i);
     }
@@ -2297,6 +2345,7 @@
     writeDay(sel, cur);
     if (noteInputs[2]){
       if (noteInputs[2].value !== merged){ noteInputs[2].value = merged; bumpEl(noteInputs[2], 'pulse', 650); }
+      notePrevVals[2] = noteInputs[2].value;
       syncChipStates(2);
     }
     return !wasDone;
@@ -2485,6 +2534,7 @@
     if (newNote) cur.notes[2] = newNote; else delete cur.notes[2];
     if (noteInputs[2]){
       if (noteInputs[2].value !== newNote) noteInputs[2].value = newNote;
+      notePrevVals[2] = noteInputs[2].value;
       syncChipStates(2);
     }
 
@@ -2551,6 +2601,7 @@
         noteInputs[2].value = merged;
         bumpEl(noteInputs[2], 'pulse', 650);
       }
+      if (noteInputs[2]) notePrevVals[2] = noteInputs[2].value;
       syncChipStates(2);
       renderAll(-1);
     }
@@ -2680,6 +2731,7 @@
         noteInputs[2].value = merged2;
         bumpEl(noteInputs[2], 'pulse', 650);
       }
+      if (noteInputs[2]) notePrevVals[2] = noteInputs[2].value;
     }
     writeDay(sel, cur);
     renderAll(wasOn ? -1 : i);
