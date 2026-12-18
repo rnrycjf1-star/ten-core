@@ -430,11 +430,61 @@
     margin:8px 2px 0;font-family:var(--font-b);font-size:12.5px;font-weight:700;
     line-height:1.45;color:var(--ink-2);
   }
-  .preview-hint-sub{
-    display:block;margin-top:3px;font-size:11.5px;font-weight:500;
-    line-height:1.45;color:#4F6349;
+
+  /* ---------- 카톡 인앱 브라우저 안내 모달 ---------- */
+  .kakao-guide{
+    position:fixed;inset:0;z-index:70;display:none;
+    align-items:center;justify-content:center;
+    padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+    background:rgba(20,36,25,.62);
+    backdrop-filter:blur(2px);
   }
-  .preview-hint-sub[hidden]{display:none}
+  .kakao-guide.show{display:flex;animation:fadeIn .22s ease-out}
+  .kakao-guide-card{
+    width:100%;max-width:340px;
+    padding:22px 18px 14px;border-radius:24px;text-align:center;
+    background:linear-gradient(180deg,#FFFDF2,#FBF6E7);
+    border:1.5px solid #CFE0B4;
+    box-shadow:0 24px 60px -20px rgba(0,0,0,.5);
+    animation:riseIn .3s cubic-bezier(.22,1.15,.36,1);
+  }
+  .kakao-guide-card h3{
+    margin:0 0 7px;font-family:var(--font-d);font-weight:400;
+    font-size:19px;line-height:1.3;color:var(--forest);word-break:keep-all;
+  }
+  .kakao-guide-card .kg-lead{
+    margin:0 0 12px;font-size:13px;font-weight:600;line-height:1.5;
+    color:var(--ink-2);word-break:keep-all;
+  }
+  .kg-steps{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;padding:0;list-style:none;text-align:left}
+  .kg-steps li{
+    display:flex;align-items:flex-start;gap:8px;
+    padding:10px 11px;border-radius:13px;
+    background:#FFFDF6;border:1px solid var(--line-2);
+    font-size:12.5px;line-height:1.45;color:var(--ink-2);
+  }
+  .kg-steps .kg-os{
+    flex:0 0 auto;font-family:var(--font-d);font-weight:400;font-size:11.5px;
+    color:#3E6B33;background:var(--leaf-wash);border:1px solid #C3DCA6;
+    border-radius:999px;padding:3px 8px;white-space:nowrap;margin-top:1px;
+  }
+  .kg-steps b{font-weight:700;color:var(--ink)}
+  .kg-open{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:48px;border-radius:15px;cursor:pointer;
+    font-family:var(--font-b);font-size:14px;font-weight:700;
+    color:#F7FFEE;background:linear-gradient(180deg,#3C6B45,#28503A);
+    border:1px solid #28503A;box-shadow:0 10px 20px -14px rgba(31,64,44,.9);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .kg-open:active{transform:scale(.985)}
+  .kg-close{
+    width:100%;min-height:44px;margin-top:5px;border-radius:13px;cursor:pointer;
+    font-family:var(--font-b);font-size:13.5px;font-weight:700;
+    color:var(--ink-2);background:transparent;border:1px solid transparent;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .kg-close:active{background:var(--line-2)}
 
   /* ---------- diamond forest ---------- */
   .forest{
@@ -794,7 +844,7 @@
         <h2>캡처 미리보기</h2>
         <button type="button" class="navbtn" id="btnClosePreview" style="padding:4px 10px;min-height:32px;font-size:12px">닫기</button>
       </div>
-      <p class="preview-hint" id="previewHint">💡 이미지를 길게 누르면 저장·공유할 수 있어요<span class="preview-hint-sub" id="previewHintSub" hidden>카톡에서는 '이미지 저장' 또는 '공유'를 선택하세요 · 일반 브라우저로 열면 바로 다운로드돼요.</span></p>
+      <p class="preview-hint" id="previewHint">💡 이미지를 길게 누르면 저장·공유할 수 있어요</p>
       <img id="previewImg" alt="오늘의 나무와 다이아몬드 숲 전체 캡처 미리보기">
     </div>
   </div>
@@ -847,6 +897,19 @@
     <h3>다이아몬드 숲 완성!</h3>
     <p id="celebrateMsg">한 달을 모두 심었어요. 나무들이 다이아몬드를 이뤘습니다.</p>
     <button type="button" id="btnCloseCelebrate">내 숲 보러 가기</button>
+  </div>
+</div>
+
+<div class="kakao-guide" id="kakaoGuideModal" role="dialog" aria-modal="true" aria-labelledby="kakaoGuideTitle">
+  <div class="kakao-guide-card">
+    <h3 id="kakaoGuideTitle">📱 홈 화면에 추가해서 써주세요!</h3>
+    <p class="kg-lead">카톡 안에서는 캡처 저장·공유가 안 돼요.<br>아래 순서로 인터넷 앱에서 열어 홈 화면에 추가해 주세요!</p>
+    <ul class="kg-steps">
+      <li><span class="kg-os">갤럭시</span><span>우측 메뉴(<b>⋮</b>) → 다른 브라우저로 열기 → 홈 화면에 추가</span></li>
+      <li><span class="kg-os">아이폰</span><span>하단 공유(<b>⬆️</b>) → Safari로 열기 → 홈 화면에 추가</span></li>
+    </ul>
+    <button type="button" class="kg-open" id="btnKakaoOpenExternal">🚀 크롬·사파리로 바로 열기</button>
+    <button type="button" class="kg-close" id="btnCloseKakaoGuide">닫기</button>
   </div>
 </div>
 
@@ -3485,6 +3548,7 @@
   }
 
   var IS_KAKAO_TALK = /KAKAOTALK/i.test(navigator.userAgent);
+  var KAKAO_GUIDE_KEY = 'ten_core_kakao_guide_shown';
 
   function openPreviewBox(){
     $('previewBox').classList.add('show');
@@ -3492,21 +3556,51 @@
   }
 
   function setPreviewHintForKakao(on){
-    var sub = $('previewHintSub');
-    if (sub) sub.hidden = !on;
+    var hint = $('previewHint');
+    if (!hint) return;
+    hint.textContent = on
+      ? '💡 저장·공유가 안 될 땐 크롬·사파리로 열어 홈 화면에 추가해 주세요.'
+      : '💡 이미지를 길게 누르면 저장·공유할 수 있어요';
   }
   if (IS_KAKAO_TALK) setPreviewHintForKakao(true);
 
-  $('btnShareImg').addEventListener('click', function(){
-    var canvas = renderSummaryCanvas();
-    $('previewImg').src = canvas.toDataURL('image/png');
+  function showKakaoGuide(){
+    var m = $('kakaoGuideModal');
+    if (!m) return;
+    m.classList.add('show');
+  }
+  function hideKakaoGuide(){
+    var m = $('kakaoGuideModal');
+    if (m) m.classList.remove('show');
+  }
+  $('btnCloseKakaoGuide').addEventListener('click', hideKakaoGuide);
+  $('kakaoGuideModal').addEventListener('click', function(ev){
+    if (ev.target === $('kakaoGuideModal')) hideKakaoGuide();
+  });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') hideKakaoGuide();
+  });
+  $('btnKakaoOpenExternal').addEventListener('click', function(){
+    window.location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  });
 
+  if (IS_KAKAO_TALK){
+    var kakaoGuideSeen = false;
+    try { kakaoGuideSeen = sessionStorage.getItem(KAKAO_GUIDE_KEY) === '1'; } catch(e){}
+    if (!kakaoGuideSeen){
+      showKakaoGuide();
+      try { sessionStorage.setItem(KAKAO_GUIDE_KEY, '1'); } catch(e){}
+    }
+  }
+
+  $('btnShareImg').addEventListener('click', function(){
     if (IS_KAKAO_TALK){
-      setPreviewHintForKakao(true);
-      openPreviewBox();
-      showToast("카톡에서는 아래 이미지를 길게 눌러 '이미지 저장' 또는 '공유'해 주세요!", { ms: 4600 });
+      showKakaoGuide();
       return;
     }
+
+    var canvas = renderSummaryCanvas();
+    $('previewImg').src = canvas.toDataURL('image/png');
 
     canvas.toBlob(function(blob){
       if (!blob){ openPreviewBox(); showToast('이미지 생성에 실패했어요.'); return; }
