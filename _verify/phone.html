@@ -20,18 +20,22 @@
   <button type="button" id="btnClear">🧹 테스트 localStorage 비우기 + 새로고침</button>
   <button type="button" id="btnSkMa">📌 요약 없는 영상(SkMaZ6wTO8o) 세팅</button>
   <button type="button" id="btnBottom">⬇ 하단(푸터)으로 스크롤</button>
-  <a id="linkApp" href="phone.html">app.html(계측 사본)</a>
-  <a id="linkLive" href="phone.html?live=1">../index.html(배포본)</a>
+  <a id="linkApp" href="phone.html">app.html(공개 계측 사본)</a>
+  <a id="linkLive" href="phone.html?live=1">../index.html(공개 배포본)</a>
+  <a id="linkPersonal" href="phone.html?personal=1">personal.html(개인 미니앱 계측 사본)</a>
 </div>
 <div class="stage"><iframe id="f" title="390px iframe"></iframe></div>
 <div id="status">loading…</div>
 <script>
 var q = new URLSearchParams(location.search);
 var live = q.get('live') === '1';
+var personal = q.get('personal') === '1';
+var targetName = personal ? 'personal.html' : (live ? '../index.html?v=135ebe8' : 'app.html');
 var f = document.getElementById('f');
-f.src = live ? ('../index.html?v=135ebe8' + (q.get('nocache') ? '' : '')) : 'app.html';
-document.getElementById('linkApp').style.fontWeight = live ? '400' : '700';
+f.src = targetName;
+document.getElementById('linkApp').style.fontWeight = (!live && !personal) ? '700' : '400';
 document.getElementById('linkLive').style.fontWeight = live ? '700' : '400';
+document.getElementById('linkPersonal').style.fontWeight = personal ? '700' : '400';
 
 function w(){ try { return f.contentWindow; } catch(e){ return null; } }
 document.getElementById('btnReload').addEventListener('click', function(){ var c=w(); if(c) c.location.reload(); });
@@ -56,7 +60,7 @@ function refreshStatus(){
     var d=c.document;
     var footer=d.querySelector('.credit');
     var out = {
-      target: live ? 'live ../index.html' : 'instrumented app.html',
+      target: targetName,
       innerWidth: c.innerWidth, innerHeight: c.innerHeight,
       scrollWidth: d.documentElement.scrollWidth, clientWidth: d.documentElement.clientWidth,
       scrollHeight: d.document.documentElement ? d.documentElement.scrollHeight : d.document.scrollingElement.scrollHeight,
