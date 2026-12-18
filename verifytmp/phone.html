@@ -63,7 +63,7 @@ function refreshStatus(){
       target: targetName,
       innerWidth: c.innerWidth, innerHeight: c.innerHeight,
       scrollWidth: d.documentElement.scrollWidth, clientWidth: d.documentElement.clientWidth,
-      scrollHeight: d.document.documentElement ? d.documentElement.scrollHeight : d.document.scrollingElement.scrollHeight,
+      scrollHeight: d.documentElement ? d.documentElement.scrollHeight : d.scrollingElement.scrollHeight,
       errors: (c.__testErrors ? c.__testErrors.slice() : 'no-hook')
     };
     if(footer){
